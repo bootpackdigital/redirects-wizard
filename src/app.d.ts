@@ -4,6 +4,7 @@ declare global {
     interface TurnstileRenderOptions {
         sitekey: string;
         action?: string;
+        theme?: "light" | "dark" | "auto";
     }
 
     interface TurnstileApi {

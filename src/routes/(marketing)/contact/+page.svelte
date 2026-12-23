@@ -29,6 +29,7 @@
                 contactWidgetId = turnstile.render(turnstileContainer, {
                     sitekey: TURNSTILE_SITEKEY,
                     action: "contact",
+                    theme: "light",
                 });
             })
             .catch(() => {});

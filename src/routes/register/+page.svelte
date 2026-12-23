@@ -28,6 +28,7 @@
                 signupWidgetId = turnstile.render(turnstileContainer, {
                     sitekey: TURNSTILE_SITEKEY,
                     action: "signup",
+                    theme: "light",
                 });
             })
             .catch(() => {});
