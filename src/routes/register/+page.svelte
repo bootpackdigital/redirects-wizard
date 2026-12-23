@@ -1,13 +1,13 @@
 <script lang="ts">
+    import "#lib/styles/brick.css";
     import { onMount } from "svelte";
-    import Button from "#lib/components/ui/button/button.svelte";
-    import Input from "#lib/components/ui/input/input.svelte";
     import { authClient } from "#lib/auth-client.js";
     import {
         loadTurnstile,
         TURNSTILE_HEADER,
         TURNSTILE_SITEKEY,
     } from "#lib/turnstile.js";
+    import { ArrowRight } from "lucide-svelte";
 
     let name = $state("");
     let email = $state("");
@@ -81,77 +81,128 @@
     }
 </script>
 
-<main
-    class="mx-auto flex min-h-dvh max-w-7xl items-center justify-center px-4 py-10 sm:px-6 lg:px-8"
+<svelte:head>
+    <title>Create account — Redirects Wizard</title>
+</svelte:head>
+
+<div
+    class="brick-manual flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8"
 >
-    <section
-        class="w-full max-w-xs rounded-lg bg-white p-5 ring-1 ring-zinc-200"
+    <a
+        href="/"
+        class="mb-6 flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#0b0c0e] no-underline"
     >
-        <h1 class="text-xl/7 font-semibold text-zinc-950">Create account</h1>
-        <form
-            class="mt-5 space-y-4"
-            onsubmit={(event) => {
-                event.preventDefault();
-                submit(event.currentTarget);
-            }}
+        <span
+            class="flex size-9 items-center justify-center rounded-lg border-2 border-[#0b0c0e] bg-white"
         >
-            <div>
-                <label
-                    for="name"
-                    class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
-                    >Name</label
-                >
-                <Input
-                    id="name"
-                    name="name"
-                    autocomplete="name"
-                    bind:value={name}
-                    required
-                />
-            </div>
-            <div>
-                <label
-                    for="email"
-                    class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
-                    >Email</label
-                >
-                <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    bind:value={email}
-                    required
-                />
-            </div>
-            <div>
-                <label
-                    for="password"
-                    class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
-                    >Password</label
-                >
-                <Input
-                    id="password"
-                    name="password"
-                    type="password"
-                    autocomplete="new-password"
-                    bind:value={password}
-                    required
-                />
-            </div>
-            <div bind:this={turnstileContainer}></div>
-            {#if error}
-                <p class="text-base/7 text-red-700 sm:text-sm/6">{error}</p>
-            {/if}
-            <Button type="submit" class="w-full" disabled={submitting}>
-                {submitting ? "Creating..." : "Create account"}
-            </Button>
-        </form>
-        <p class="mt-4 text-center text-base/7 text-zinc-600 sm:text-sm/6">
-            Already have an account? <a
-                href="/login"
-                class="font-medium text-teal-700">Sign in</a
+            <img
+                src="/favicon.svg"
+                alt=""
+                class="size-6"
+                width="24"
+                height="24"
+            />
+        </span>
+        <span>Redirects Wizard</span>
+    </a>
+
+    <main class="w-full max-w-sm">
+        <section class="brick-callout p-6 sm:p-7">
+            <h1
+                class="text-2xl/tight font-extrabold tracking-tight text-[#0b0c0e]"
             >
-        </p>
-    </section>
-</main>
+                Create account
+            </h1>
+            <p class="mt-1.5 text-sm font-medium text-[#243138]">
+                Free for web agencies and developers. Start checking redirects
+                in minutes.
+            </p>
+
+            <form
+                class="mt-6 space-y-4"
+                onsubmit={(event) => {
+                    event.preventDefault();
+                    submit(event.currentTarget);
+                }}
+            >
+                <div>
+                    <label
+                        for="name"
+                        class="mb-1.5 block text-sm font-extrabold text-[#0b0c0e]"
+                        >Name</label
+                    >
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        autocomplete="name"
+                        bind:value={name}
+                        required
+                        class="brick-input"
+                        placeholder="Alex Rivera"
+                    />
+                </div>
+                <div>
+                    <label
+                        for="email"
+                        class="mb-1.5 block text-sm font-extrabold text-[#0b0c0e]"
+                        >Email</label
+                    >
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        bind:value={email}
+                        required
+                        class="brick-input"
+                        placeholder="alex@agency.com"
+                    />
+                </div>
+                <div>
+                    <label
+                        for="password"
+                        class="mb-1.5 block text-sm font-extrabold text-[#0b0c0e]"
+                        >Password</label
+                    >
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="new-password"
+                        bind:value={password}
+                        required
+                        class="brick-input"
+                    />
+                </div>
+                <div bind:this={turnstileContainer}></div>
+                {#if error}
+                    <p
+                        class="rounded-lg border-2 border-[#0b0c0e] bg-[#fee2e2] px-3.5 py-2.5 text-sm font-bold text-[#991b1b]"
+                    >
+                        {error}
+                    </p>
+                {/if}
+                <button
+                    type="submit"
+                    class="brick-btn brick-btn-red w-full px-5 py-3 text-sm"
+                    disabled={submitting}
+                >
+                    {submitting ? "Creating…" : "Create account"}
+                    <ArrowRight class="size-4" />
+                </button>
+            </form>
+
+            <p
+                class="mt-5 border-t-2 border-[#0b0c0e]/15 pt-4 text-center text-sm font-medium text-[#243138]"
+            >
+                Already have an account?
+                <a
+                    href="/login"
+                    class="font-extrabold text-[#1269b5] underline underline-offset-4 hover:text-[#0b0c0e]"
+                    >Sign in</a
+                >
+            </p>
+        </section>
+    </main>
+</div>

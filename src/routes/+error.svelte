@@ -1,6 +1,6 @@
 <script lang="ts">
+    import "#lib/styles/brick.css";
     import { page } from "$app/state";
-    import Button from "#lib/components/ui/button/button.svelte";
     import {
         ArrowLeft,
         Home,
@@ -28,63 +28,66 @@
             ? "The page you're looking for doesn't exist or may have been moved to a different URL."
             : isForbidden
                 ? "You don't have permission to view this page. Try signing in with a different account."
-                : page.error?.message ??
-                    "We ran into an unexpected problem. Please try again in a moment.",
+                : (page.error?.message ??
+                    "We ran into an unexpected problem. Please try again in a moment."),
     );
 </script>
 
 <svelte:head>
     <title>
-        {isNotFound ? "Page not found" : `Error ${status}`} | Redirects Wizard
+        {isNotFound ? "Page not found" : `Error ${status}`} — Redirects Wizard
     </title>
 </svelte:head>
 
 <div
-    class="flex min-h-dvh flex-col items-center justify-center bg-zinc-50 px-4 py-24 text-zinc-900 antialiased sm:px-6 lg:px-8"
+    class="brick-manual flex min-h-dvh flex-col items-center justify-center px-4 py-16 sm:px-6 lg:px-8"
 >
-    <div class="mx-auto flex max-w-md flex-col items-center text-center">
+    <div class="brick-callout mx-auto w-full max-w-md p-8 text-center">
         <div
-            class="flex size-16 items-center justify-center rounded-full border border-zinc-200 bg-white"
+            class="mx-auto flex size-14 items-center justify-center rounded-xl border-2 border-[#0b0c0e] bg-[#ffcd00] text-[#0b0c0e]"
         >
             {#if isNotFound}
-                <SearchX class="size-7 text-zinc-400" strokeWidth={1.5} />
+                <SearchX class="size-7" />
             {:else if isForbidden}
-                <ShieldAlert class="size-7 text-zinc-400" strokeWidth={1.5} />
+                <ShieldAlert class="size-7" />
             {:else}
-                <ServerCrash class="size-7 text-zinc-400" strokeWidth={1.5} />
+                <ServerCrash class="size-7" />
             {/if}
         </div>
 
-        <p class="mt-8 text-sm font-medium text-zinc-500 tabular-nums">
+        <p
+            class="brick-step-numeral mt-5 text-6xl"
+        >
             {status}
         </p>
 
         <h1
-            class="mt-2 text-2xl font-semibold tracking-tight text-balance text-zinc-950"
+            class="mt-3 text-2xl font-extrabold tracking-tight text-balance text-[#0b0c0e]"
         >
             {heading}
         </h1>
 
-        <p class="mt-3 max-w-sm text-base leading-relaxed text-pretty text-zinc-600">
+        <p
+            class="mx-auto mt-2.5 max-w-sm text-sm/relaxed font-medium text-pretty text-[#243138]"
+        >
             {message}
         </p>
 
         <div
-            class="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:justify-center"
+            class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
-            <Button href="/" size="lg" class="w-full sm:w-auto">
+            <a href="/" class="brick-btn brick-btn-red w-full px-5 py-2.5 text-sm sm:w-auto">
                 <Home class="size-4" />
                 Back to home
-            </Button>
-            <Button
-                size="lg"
-                variant="outline"
-                class="w-full sm:w-auto"
+            </a>
+            <button
+                type="button"
+                class="brick-btn brick-btn-white w-full px-5 py-2.5 text-sm sm:w-auto"
                 onclick={() => history.back()}
             >
                 <ArrowLeft class="size-4" />
                 Go back
-            </Button>
+            </button>
         </div>
     </div>
 </div>

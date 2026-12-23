@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Button from "#lib/components/ui/button/button.svelte";
-    import Input from "#lib/components/ui/input/input.svelte";
+    import "#lib/styles/brick.css";
     import { authClient } from "#lib/auth-client.js";
+    import { ArrowRight } from "lucide-svelte";
 
     let email = $state("");
     let password = $state("");
@@ -28,71 +28,109 @@
     }
 </script>
 
-<main
-    class="mx-auto flex min-h-dvh max-w-7xl items-center justify-center px-4 py-10 sm:px-6 lg:px-8"
+<svelte:head>
+    <title>Sign in — Redirects Wizard</title>
+</svelte:head>
+
+<div
+    class="brick-manual flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8"
 >
-    <section
-        class="w-full max-w-xs rounded-lg bg-white p-5 ring-1 ring-zinc-200"
+    <a
+        href="/"
+        class="mb-6 flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#0b0c0e] no-underline"
     >
-        <div class="flex items-center gap-2 text-base/6 font-semibold text-zinc-950">
-            <img src="/favicon.svg" alt="" class="size-7" />
-            <span>Redirects Wizard</span>
-        </div>
-        <h1 class="mt-5 text-xl/7 font-semibold text-zinc-950">Sign in</h1>
-        <form
-            class="mt-5 space-y-4"
-            onsubmit={(event) => {
-                event.preventDefault();
-                submit();
-            }}
+        <span
+            class="flex size-9 items-center justify-center rounded-lg border-2 border-[#0b0c0e] bg-white"
         >
-            <div>
-                <label
-                    for="email"
-                    class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
-                    >Email</label
-                >
-                <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    bind:value={email}
-                    required
-                />
-            </div>
-            <div>
-                <label
-                    for="password"
-                    class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
-                    >Password</label
-                >
-                <Input
-                    id="password"
-                    name="password"
-                    type="password"
-                    autocomplete="current-password"
-                    bind:value={password}
-                    required
-                />
-            </div>
-            {#if error}
-                <p class="text-base/7 text-red-700 sm:text-sm/6">{error}</p>
-            {/if}
-            <Button
-                type="submit"
-                variant="default"
-                class="w-full"
-                disabled={submitting}
+            <img
+                src="/favicon.svg"
+                alt=""
+                class="size-6"
+                width="24"
+                height="24"
+            />
+        </span>
+        <span>Redirects Wizard</span>
+    </a>
+
+    <main class="w-full max-w-sm">
+        <section class="brick-callout p-6 sm:p-7">
+            <h1
+                class="text-2xl/tight font-extrabold tracking-tight text-[#0b0c0e]"
             >
-                {submitting ? "Signing in..." : "Sign in"}
-            </Button>
-        </form>
-        <p class="mt-4 text-center text-base/7 text-zinc-600 sm:text-sm/6">
-            Need an account? <a
-                href="/register"
-                class="font-medium text-teal-700">Create one</a
+                Sign in
+            </h1>
+            <p class="mt-1.5 text-sm font-medium text-[#243138]">
+                Pick up where you left off on your redirect batches.
+            </p>
+
+            <form
+                class="mt-6 space-y-4"
+                onsubmit={(event) => {
+                    event.preventDefault();
+                    submit();
+                }}
             >
-        </p>
-    </section>
-</main>
+                <div>
+                    <label
+                        for="email"
+                        class="mb-1.5 block text-sm font-extrabold text-[#0b0c0e]"
+                        >Email</label
+                    >
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        bind:value={email}
+                        required
+                        class="brick-input"
+                        placeholder="alex@agency.com"
+                    />
+                </div>
+                <div>
+                    <label
+                        for="password"
+                        class="mb-1.5 block text-sm font-extrabold text-[#0b0c0e]"
+                        >Password</label
+                    >
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        bind:value={password}
+                        required
+                        class="brick-input"
+                    />
+                </div>
+                {#if error}
+                    <p
+                        class="rounded-lg border-2 border-[#0b0c0e] bg-[#fee2e2] px-3.5 py-2.5 text-sm font-bold text-[#991b1b]"
+                    >
+                        {error}
+                    </p>
+                {/if}
+                <button
+                    type="submit"
+                    class="brick-btn brick-btn-red w-full px-5 py-3 text-sm"
+                    disabled={submitting}
+                >
+                    {submitting ? "Signing in…" : "Sign in"}
+                    <ArrowRight class="size-4" />
+                </button>
+            </form>
+
+            <p
+                class="mt-5 border-t-2 border-[#0b0c0e]/15 pt-4 text-center text-sm font-medium text-[#243138]"
+            >
+                Need an account?
+                <a
+                    href="/register"
+                    class="font-extrabold text-[#1269b5] underline underline-offset-4 hover:text-[#0b0c0e]"
+                    >Create one free</a
+                >
+            </p>
+        </section>
+    </main>
+</div>
