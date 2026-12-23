@@ -1,13 +1,9 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
     import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
-    import Badge from "#lib/components/ui/badge/badge.svelte";
-    import Button from "#lib/components/ui/button/button.svelte";
-    import { buttonVariants } from "#lib/components/ui/button/index.js";
     import * as Dialog from "#lib/components/ui/dialog/index.js";
-    import Input from "#lib/components/ui/input/input.svelte";
-    import Textarea from "#lib/components/ui/textarea/textarea.svelte";
     import {
+        ArrowLeft,
         Check,
         Clipboard,
         Eye,
@@ -247,38 +243,45 @@
     }
 </script>
 
-<main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-    <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+<main class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+    <div
+        class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
+    >
         <div class="min-w-0">
             <a
                 href="/dashboard"
-                class="text-base/7 font-medium text-primary sm:text-sm/6"
+                class="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#1269b5] underline-offset-4 hover:text-[#0b0c0e] hover:underline"
             >
+                <ArrowLeft class="size-4" />
                 Back to batches
             </a>
-            <h1 class="mt-2 truncate text-2xl/8 font-semibold text-zinc-950">
+            <h1
+                class="mt-2 truncate text-2xl/tight font-extrabold tracking-tight text-[#0b0c0e] sm:text-3xl"
+            >
                 {data.batch.baseUrl || "New redirect batch"}
             </h1>
-            <p class="mt-1 text-base/7 text-zinc-600 sm:text-sm/6">
-                Review live URL checks, add redirect targets, and export rewrite rules.
+            <p class="mt-1 text-sm/6 font-medium text-[#243138]">
+                Review live URL checks, add redirect targets, and export rewrite
+                rules.
             </p>
         </div>
 
         {#if validBaseUrl}
             <Dialog.Root bind:open={redirectsOpen}>
                 <Dialog.Trigger
-                    class={buttonVariants({
-                        variant: "outline",
-                        class: "w-full gap-1.5 lg:w-auto",
-                    })}
+                    class="brick-btn brick-btn-white w-full px-4 py-2.5 text-sm lg:w-auto"
                 >
-                    <FileText class="size-5 sm:size-4" />
+                    <FileText class="size-4" />
                     View redirects
                 </Dialog.Trigger>
-                <Dialog.Content class="sm:max-w-4xl">
+                <Dialog.Content
+                    class="border-2 border-[#0b0c0e] bg-white text-[#0b0c0e] shadow-[0_6px_0_#0b0c0e] sm:max-w-4xl sm:rounded-2xl"
+                >
                     <Dialog.Header>
-                        <Dialog.Title>Redirects</Dialog.Title>
-                        <Dialog.Description>
+                        <Dialog.Title class="text-xl font-extrabold text-[#0b0c0e]"
+                            >Redirects</Dialog.Title
+                        >
+                        <Dialog.Description class="font-medium text-[#243138]">
                             {redirectCount} pending URL{redirectCount === 1
                                 ? ""
                                 : "s"} with redirect targets.
@@ -287,13 +290,13 @@
 
                     {#if redirectsLoading}
                         <div
-                            class="rounded-md bg-zinc-50 px-4 py-8 text-center text-base/7 text-zinc-600 ring-1 ring-zinc-200 sm:text-sm/6"
+                            class="rounded-xl border-2 border-[#0b0c0e] bg-[#f2f2f1] px-4 py-8 text-center text-sm font-bold text-[#243138]"
                         >
                             Loading redirects...
                         </div>
                     {:else if redirectsError}
                         <div
-                            class="rounded-md bg-red-50 px-4 py-3 text-base/7 text-red-800 ring-1 ring-red-200 sm:text-sm/6"
+                            class="rounded-xl border-2 border-[#0b0c0e] bg-[#fee2e2] px-4 py-3 text-sm font-bold text-[#991b1b]"
                         >
                             {redirectsError}
                         </div>
@@ -304,11 +307,10 @@
                                     type="button"
                                     aria-pressed={selectedFormatId ===
                                         format.id}
-                                    class={`rounded-md px-3 py-2 text-base/6 font-medium ring-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:py-1.5 sm:text-sm/6 ${
-                                        selectedFormatId === format.id
-                                            ? "bg-teal-700 text-white ring-teal-700"
-                                            : "bg-white text-zinc-900 ring-zinc-200 hover:bg-zinc-50"
-                                    }`}
+                                    class="brick-btn-sm px-3 py-2 text-xs sm:text-sm {selectedFormatId ===
+                                    format.id
+                                        ? 'brick-btn-yellow'
+                                        : 'brick-btn-white'}"
                                     onclick={() =>
                                         selectRedirectFormat(format.id)}
                                 >
@@ -319,27 +321,28 @@
 
                         <div class="min-h-0 overflow-hidden">
                             <div
-                                class="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                                class="mb-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
                             >
                                 <span
-                                    class="font-mono text-base/7 text-zinc-600 sm:text-sm/6"
+                                    class="font-mono-code text-sm font-bold text-[#0b0c0e]"
                                 >
                                     {selectedFormat.filename}
                                 </span>
-                                <Button
+                                <button
                                     type="button"
+                                    class="brick-btn-sm brick-btn-blue px-3.5 py-2 text-sm"
                                     onclick={copySelectedRedirects}
                                 >
                                     {#if copyMessage === "Copied"}
-                                        <Check class="size-5 sm:size-4" />
+                                        <Check class="size-4" />
                                     {:else}
-                                        <Clipboard class="size-5 sm:size-4" />
+                                        <Clipboard class="size-4" />
                                     {/if}
                                     {copyMessage || "Copy to clipboard"}
-                                </Button>
+                                </button>
                             </div>
                             <pre
-                                class="max-h-[52vh] min-h-72 overflow-auto rounded-md bg-zinc-950 p-4 text-sm/6 whitespace-pre-wrap text-zinc-50 ring-1 ring-zinc-950/10"><code
+                                class="font-mono-code max-h-[52vh] min-h-72 overflow-auto rounded-xl border-2 border-[#0b0c0e] bg-[#17191c] p-4 text-sm/6 whitespace-pre-wrap text-[#f2f2f1]"><code
                                     >{selectedFormat.body}</code
                                 ></pre>
                         </div>
@@ -349,25 +352,39 @@
         {/if}
     </div>
 
-    <div
-        class="@container mb-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg bg-zinc-200 ring-1 ring-zinc-200"
-    >
-        <div class="bg-white p-4">
-            <p class="truncate text-sm/6 text-zinc-500">Total URLs</p>
-            <p class="text-2xl/8 font-semibold text-zinc-950 tabular-nums">
+    <div class="brick-surface mb-6 grid grid-cols-3 overflow-hidden">
+        <div class="border-r-2 border-[#0b0c0e] bg-white p-4">
+            <p
+                class="font-mono-code truncate text-xs font-bold tracking-wide text-[#243138] uppercase"
+            >
+                Total URLs
+            </p>
+            <p
+                class="mt-1 text-3xl/tight font-extrabold text-[#0b0c0e] tabular-nums"
+            >
                 {urlRows.length}
             </p>
         </div>
-        <div class="bg-white p-4">
-            <p class="truncate text-sm/6 text-zinc-500">Addressed</p>
-            <p class="text-2xl/8 font-semibold text-teal-700 tabular-nums">
+        <div class="border-r-2 border-[#0b0c0e] bg-white p-4">
+            <p
+                class="font-mono-code truncate text-xs font-bold tracking-wide text-[#243138] uppercase"
+            >
+                Addressed
+            </p>
+            <p
+                class="mt-1 text-3xl/tight font-extrabold text-[#0d7c5f] tabular-nums"
+            >
                 {addressedCount}
             </p>
         </div>
         <div class="bg-white p-4">
-            <p class="truncate text-sm/6 text-zinc-500">Open</p>
             <p
-                class={`text-2xl/8 font-semibold tabular-nums ${pendingCount > 0 ? "text-amber-700" : "text-teal-700"}`}
+                class="font-mono-code truncate text-xs font-bold tracking-wide text-[#243138] uppercase"
+            >
+                Open
+            </p>
+            <p
+                class={`mt-1 text-3xl/tight font-extrabold tabular-nums ${pendingCount > 0 ? "text-[#d4322d]" : "text-[#0d7c5f]"}`}
             >
                 {pendingCount}
             </p>
@@ -376,20 +393,20 @@
 
     {#if form?.message}
         <div
-            class="mb-4 rounded-md bg-amber-50 px-4 py-3 text-base/7 text-amber-900 ring-1 ring-amber-200 sm:text-sm/6"
+            class="mb-4 rounded-xl border-2 border-[#0b0c0e] bg-[#fff6cc] px-4 py-3 text-sm font-bold text-[#0b0c0e]"
         >
             {form.message}
         </div>
     {/if}
     {#if form?.success}
         <div
-            class="mb-4 rounded-md bg-teal-50 px-4 py-3 text-base/7 text-teal-900 ring-1 ring-teal-200 sm:text-sm/6"
+            class="mb-4 rounded-xl border-2 border-[#0b0c0e] bg-[#dcfce7] px-4 py-3 text-sm font-bold text-[#065f46]"
         >
             {form.success}
         </div>
     {/if}
 
-    <section class="rounded-lg bg-white p-4 ring-1 ring-zinc-200">
+    <section class="brick-surface p-4 sm:p-5">
         <form
             method="POST"
             action="?/updateBaseUrl"
@@ -398,298 +415,329 @@
             <div>
                 <label
                     for="baseUrl"
-                    class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
+                    class="mb-1.5 block text-sm font-extrabold text-[#0b0c0e]"
                     >Base URL</label
                 >
-                <Input
+                <input
                     id="baseUrl"
                     name="baseUrl"
                     value={data.batch.baseUrl}
                     placeholder="https://www.example.test"
+                    class="brick-input"
                 />
             </div>
             <div class="flex items-end">
-                <Button type="submit" class="w-full lg:w-auto">Update URL</Button>
+                <button
+                    type="submit"
+                    class="brick-btn brick-btn-blue w-full px-5 py-2.5 text-sm lg:w-auto"
+                >
+                    Update URL
+                </button>
             </div>
         </form>
     </section>
 
     {#if validBaseUrl}
-        <section class="mt-6">
-            <div class="mb-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <section class="mt-7">
+            <div
+                class="mb-3 flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between"
+            >
                 <div>
-                    <h2 class="text-lg/7 font-semibold text-zinc-950 sm:text-base/7">
-                        URLs
-                    </h2>
-                    <p class="text-base/7 text-zinc-600 sm:text-sm/6">
-                        Showing {visibleUrls.length} of {urlRows.length} URL{urlRows.length === 1
+                    <h2 class="text-xl font-extrabold text-[#0b0c0e]">URLs</h2>
+                    <p class="font-mono-code text-xs font-bold text-[#243138]">
+                        Showing {visibleUrls.length} of {urlRows.length} URL{urlRows.length ===
+                        1
                             ? ""
-                            : "s"}.
+                            : "s"}
                     </p>
                 </div>
                 {#if checkMessage}
-                    <span class="text-base/7 text-zinc-500 sm:text-sm/6">
+                    <span class="brick-badge-1x bg-[#fff6cc]">
                         {checkMessage}
                     </span>
                 {/if}
             </div>
 
             <div class="mb-4 flex flex-wrap items-center gap-2">
-                <Button
+                <button
                     type="button"
-                    variant={hideAddressed ? "secondary" : "outline"}
+                    class="brick-btn-sm px-3 py-2 text-xs sm:text-sm {hideAddressed
+                        ? 'brick-btn-yellow'
+                        : 'brick-btn-white'}"
                     onclick={() => (hideAddressed = !hideAddressed)}
                 >
-                    {#if hideAddressed}<Eye class="size-5 sm:size-4" /> Show addressed{:else}<EyeOff
-                            class="size-5 sm:size-4"
+                    {#if hideAddressed}<Eye class="size-4" /> Show addressed{:else}<EyeOff
+                            class="size-4"
                         /> Hide addressed{/if}
-                </Button>
-                <Button
+                </button>
+                <button
                     type="button"
-                    variant={hidePending ? "secondary" : "outline"}
+                    class="brick-btn-sm px-3 py-2 text-xs sm:text-sm {hidePending
+                        ? 'brick-btn-yellow'
+                        : 'brick-btn-white'}"
                     onclick={() => (hidePending = !hidePending)}
                 >
-                    {#if hidePending}<Eye class="size-5 sm:size-4" /> Show pending{:else}<EyeOff
-                            class="size-5 sm:size-4"
+                    {#if hidePending}<Eye class="size-4" /> Show pending{:else}<EyeOff
+                            class="size-4"
                         /> Hide pending{/if}
-                </Button>
-                <Button
+                </button>
+                <button
                     type="button"
-                    variant="outline"
+                    class="brick-btn-sm brick-btn-white px-3 py-2 text-xs sm:text-sm"
                     disabled={checkingAll}
                     onclick={() => recheckMany(true)}
                 >
                     <RotateCw
-                        class={`size-5 sm:size-4 ${checkingAll ? "animate-spin" : ""}`}
+                        class={`size-4 ${checkingAll ? "animate-spin" : ""}`}
                     /> Recheck unaddressed
-                </Button>
-                <Button
+                </button>
+                <button
                     type="button"
-                    variant="outline"
+                    class="brick-btn-sm brick-btn-white px-3 py-2 text-xs sm:text-sm"
                     disabled={checkingAll}
                     onclick={() => recheckMany(false)}
                 >
                     <RotateCw
-                        class={`size-5 sm:size-4 ${checkingAll ? "animate-spin" : ""}`}
+                        class={`size-4 ${checkingAll ? "animate-spin" : ""}`}
                     /> Recheck all
-                </Button>
+                </button>
             </div>
 
-            <div class="hidden lg:block">
-                <div class="-mx-4 -my-2 overflow-x-auto whitespace-nowrap sm:-mx-6 lg:-mx-8">
-                    <div class="inline-block min-w-full px-4 py-2 align-middle sm:px-6 lg:px-8">
-                        <table class="w-full table-fixed">
-                            <colgroup>
-                                <col class="w-[34%]" />
-                                <col class="w-[26%]" />
-                                <col class="w-[22%]" />
-                                <col class="w-[18rem]" />
-                            </colgroup>
-                            <thead>
-                                <tr class="border-b border-zinc-200">
-                                    <th
-                                        scope="col"
-                                        class="py-3 pr-4 text-left text-sm/6 font-medium whitespace-nowrap text-zinc-600"
-                                    >
-                                        URL
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        class="px-4 py-3 text-left text-sm/6 font-medium whitespace-nowrap text-zinc-600"
-                                    >
-                                        Redirect to
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        class="px-4 py-3 text-left text-sm/6 font-medium whitespace-nowrap text-zinc-600"
-                                    >
-                                        Status
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        class="py-3 pl-4 text-right text-sm/6 font-medium whitespace-nowrap text-zinc-600"
-                                    >
-                                        Actions
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {#each visibleUrls as url}
-                                    {@const isChecking = checkingUrls[url.id]}
-                                    <tr class="border-b border-zinc-200 last:border-b-0">
-                                        <td class="max-w-[27rem] py-3 pr-4 align-top">
-                                            <a
-                                                href={url.url}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                class={`block min-w-0 text-sm/6 font-medium break-all whitespace-normal text-zinc-950 hover:text-primary ${url.addressed ? "line-through decoration-zinc-400" : ""}`}
-                                                title={url.url}
+            <!-- Desktop Table -->
+            <div class="brick-window hidden lg:block">
+                <div class="overflow-x-auto">
+                    <table class="w-full table-fixed">
+                        <colgroup>
+                            <col class="w-[33%]" />
+                            <col class="w-[26%]" />
+                            <col class="w-[23%]" />
+                            <col class="w-[18%]" />
+                        </colgroup>
+                        <thead>
+                            <tr
+                                class="border-b-2 border-[#0b0c0e] bg-[#f2f2f1]"
+                            >
+                                <th
+                                    scope="col"
+                                    class="font-mono-code py-3 pr-4 pl-5 text-left text-xs font-extrabold tracking-wide text-[#0b0c0e] uppercase"
+                                >
+                                    URL
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="font-mono-code px-4 py-3 text-left text-xs font-extrabold tracking-wide text-[#0b0c0e] uppercase"
+                                >
+                                    Redirect to
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="font-mono-code px-4 py-3 text-left text-xs font-extrabold tracking-wide text-[#0b0c0e] uppercase"
+                                >
+                                    Status
+                                </th>
+                                <th
+                                    scope="col"
+                                    class="font-mono-code py-3 pr-5 pl-4 text-right text-xs font-extrabold tracking-wide text-[#0b0c0e] uppercase"
+                                >
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {#each visibleUrls as url}
+                                {@const isChecking = checkingUrls[url.id]}
+                                <tr
+                                    class="border-b border-[#0b0c0e]/20 transition-colors last:border-b-0 hover:bg-[#daf2f7]/40"
+                                >
+                                    <td class="py-3.5 pr-4 pl-5 align-top">
+                                        <a
+                                            href={url.url}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            class={`block min-w-0 text-sm/6 font-bold break-all whitespace-normal text-[#0b0c0e] hover:text-[#1269b5] ${url.addressed ? "line-through decoration-[#0b0c0e]/40" : ""}`}
+                                            title={url.url}
+                                        >
+                                            {getDisplayUrl(url.url)}
+                                        </a>
+                                    </td>
+                                    <td class="px-4 py-3.5 align-top">
+                                        {#if !url.addressed}
+                                            <input
+                                                id={`redirect-${url.id}`}
+                                                name={`redirect-${url.id}`}
+                                                value={url.redirectTo ?? ""}
+                                                placeholder="/"
+                                                class="brick-input font-mono-code py-1.5 text-xs"
+                                                onblur={(event: FocusEvent) =>
+                                                    updateRedirect(
+                                                        url.id,
+                                                        (
+                                                            event.currentTarget as HTMLInputElement
+                                                        ).value,
+                                                    )}
+                                            />
+                                        {:else if url.redirectTo}
+                                            <span
+                                                class="font-mono-code block truncate text-xs font-semibold text-[#243138]"
+                                                title={url.redirectTo}
                                             >
-                                                {getDisplayUrl(url.url)}
-                                            </a>
-                                        </td>
-                                        <td class="w-[24rem] px-4 py-3 align-top">
-                                            {#if !url.addressed}
-                                                <Input
-                                                    id={`redirect-${url.id}`}
-                                                    name={`redirect-${url.id}`}
-                                                    value={url.redirectTo ?? ""}
-                                                    placeholder="/"
-                                                    onblur={(event: FocusEvent) =>
-                                                        updateRedirect(
-                                                            url.id,
-                                                            (
-                                                                event.currentTarget as HTMLInputElement
-                                                            ).value,
-                                                        )}
-                                                />
-                                                {:else if url.redirectTo}
-                                                    <span class="block truncate text-sm/6 text-zinc-700" title={url.redirectTo}>
-                                                        {getDisplayUrl(
-                                                            url.redirectTo,
-                                                        )}
-                                                </span>
-                                            {:else}
-                                                <span class="text-sm/6 text-zinc-400">No redirect target</span>
-                                            {/if}
-                                        </td>
-                                        <td class="px-4 py-3 align-top">
-                                            <div class="min-w-0 space-y-1.5">
-                                                <Badge
-                                                    class={url.addressed
-                                                        ? "bg-teal-100 text-teal-800"
-                                                        : "bg-amber-100 text-amber-800"}
+                                                {getDisplayUrl(url.redirectTo)}
+                                            </span>
+                                        {:else}
+                                            <span
+                                                class="text-xs font-medium text-[#52616a]"
+                                                >No redirect target</span
+                                            >
+                                        {/if}
+                                    </td>
+                                    <td class="px-4 py-3.5 align-top">
+                                        <div class="min-w-0 space-y-1.5">
+                                            <span
+                                                class="brick-badge-1x {url.addressed
+                                                    ? 'brick-badge-ok'
+                                                    : 'brick-badge-open'}"
+                                            >
+                                                {url.addressed
+                                                    ? "Addressed"
+                                                    : "Open"}
+                                            </span>
+                                            {#if isChecking}
+                                                <div
+                                                    class="text-xs font-semibold text-[#243138]"
                                                 >
-                                                    {url.addressed ? "Addressed" : "Open"}
-                                                </Badge>
-                                                {#if isChecking}
-                                                    <div class="text-sm/6 text-zinc-600">
-                                                        Testing URL...
-                                                    </div>
-                                                {:else if checkErrors[url.id]}
-                                                    <div class="text-sm/6 text-red-700">
-                                                        {checkErrors[url.id]}
-                                                    </div>
-                                                {:else if url.httpResponse}
-                                                    <div class="text-sm/6 text-zinc-700">
-                                                        Status: {url.httpResponse.status_code}
-                                                    </div>
-                                                    {@const redirectEntries =
-                                                        getRedirectEntries(
-                                                            url.httpResponse,
-                                                        )}
-                                                    {#if redirectEntries.length}
-                                                        <ol class="space-y-1 text-xs/5 whitespace-normal text-zinc-500">
-                                                            {#each redirectEntries as redirect}
-                                                                <li
-                                                                    class="flex min-w-0 items-start gap-1.5"
-                                                                >
-                                                                    {#if redirect.status_code}
-                                                                        <span
-                                                                            class="shrink-0 rounded-full bg-zinc-100 px-1.5 py-0.5 font-medium text-zinc-700"
-                                                                        >
-                                                                            {getStatusCode(
-                                                                                redirect.status_code,
-                                                                            )}
-                                                                        </span>
-                                                                    {/if}
+                                                    Testing URL...
+                                                </div>
+                                            {:else if checkErrors[url.id]}
+                                                <div
+                                                    class="text-xs font-bold text-[#b82621]"
+                                                >
+                                                    {checkErrors[url.id]}
+                                                </div>
+                                            {:else if url.httpResponse}
+                                                <div
+                                                    class="font-mono-code text-xs font-bold text-[#0b0c0e]"
+                                                >
+                                                    Status: {url.httpResponse
+                                                        .status_code}
+                                                </div>
+                                                {@const redirectEntries =
+                                                    getRedirectEntries(
+                                                        url.httpResponse,
+                                                    )}
+                                                {#if redirectEntries.length}
+                                                    <ol
+                                                        class="font-mono-code space-y-1 text-[11px]/5 whitespace-normal text-[#243138]"
+                                                    >
+                                                        {#each redirectEntries as redirect}
+                                                            <li
+                                                                class="flex min-w-0 items-start gap-1.5"
+                                                            >
+                                                                {#if redirect.status_code}
                                                                     <span
-                                                                        class="min-w-0 break-all"
-                                                                        title={redirect.url}
+                                                                        class="shrink-0 rounded border border-[#0b0c0e] bg-[#f2f2f1] px-1 py-0.2 font-bold text-[#0b0c0e]"
                                                                     >
-                                                                        {getDisplayUrl(
-                                                                            redirect.url,
+                                                                        {getStatusCode(
+                                                                            redirect.status_code,
                                                                         )}
                                                                     </span>
-                                                                </li>
-                                                            {/each}
-                                                        </ol>
-                                                    {/if}
+                                                                {/if}
+                                                                <span
+                                                                    class="min-w-0 break-all"
+                                                                    title={redirect.url}
+                                                                >
+                                                                    {getDisplayUrl(
+                                                                        redirect.url,
+                                                                    )}
+                                                                </span>
+                                                            </li>
+                                                        {/each}
+                                                    </ol>
                                                 {/if}
-                                            </div>
-                                        </td>
-                                        <td class="py-3 pl-4 align-top">
-                                            <div class="flex justify-end gap-2">
-                                                {#if url.baseRedirectUrl}
-                                                    <a
-                                                        href={url.baseRedirectUrl}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                        class={buttonVariants({
-                                                            variant: "outline",
-                                                            size: "sm",
-                                                            class: "gap-1",
-                                                        })}
-                                                    >
-                                                        <ExternalLink class="size-4" /> Verify
-                                                    </a>
-                                                {/if}
-                                                <Button
-                                                    type="button"
-                                                    variant="outline"
-                                                    size="sm"
-                                                    disabled={isChecking}
-                                                    onclick={() => recheck(url.id)}
+                                            {/if}
+                                        </div>
+                                    </td>
+                                    <td class="py-3.5 pr-5 pl-4 align-top">
+                                        <div class="flex justify-end gap-1.5">
+                                            {#if url.baseRedirectUrl}
+                                                <a
+                                                    href={url.baseRedirectUrl}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    class="brick-btn-sm brick-btn-white px-2.5 py-1.5 text-xs"
                                                 >
-                                                    <RotateCw
-                                                        class={`size-4 ${isChecking ? "animate-spin" : ""}`}
-                                                    />
-                                                    {isChecking ? "Testing" : "Test"}
-                                                </Button>
-                                                <Button
-                                                    type="button"
-                                                    variant="destructive"
-                                                    size="icon-sm"
-                                                    aria-label="Remove URL"
-                                                    onclick={() => removeUrl(url.id)}
-                                                >
-                                                    <Trash2 class="size-4" />
-                                                </Button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                {/each}
-                            </tbody>
-                        </table>
-                    </div>
+                                                    <ExternalLink
+                                                        class="size-3.5"
+                                                    /> Verify
+                                                </a>
+                                            {/if}
+                                            <button
+                                                type="button"
+                                                class="brick-btn-sm brick-btn-white px-2.5 py-1.5 text-xs"
+                                                disabled={isChecking}
+                                                onclick={() => recheck(url.id)}
+                                            >
+                                                <RotateCw
+                                                    class={`size-3.5 ${isChecking ? "animate-spin" : ""}`}
+                                                />
+                                                {isChecking
+                                                    ? "Testing"
+                                                    : "Test"}
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="brick-btn-sm brick-btn-danger-ghost p-1.5"
+                                                aria-label="Remove URL"
+                                                onclick={() =>
+                                                    removeUrl(url.id)}
+                                            >
+                                                <Trash2 class="size-3.5" />
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {/each}
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
+            <!-- Mobile Cards -->
             <div class="space-y-3 lg:hidden">
                 {#each visibleUrls as url}
                     {@const isChecking = checkingUrls[url.id]}
-                    <article class="rounded-lg bg-white p-4 ring-1 ring-zinc-200">
+                    <article class="brick-surface p-4">
                         <div class="flex items-start justify-between gap-3">
                             <a
                                 href={url.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                class={`min-w-0 text-base/7 font-medium wrap-break-word text-zinc-950 sm:text-sm/6 ${url.addressed ? "line-through decoration-zinc-400" : ""}`}
+                                class={`min-w-0 text-sm/6 font-bold wrap-break-word text-[#0b0c0e] ${url.addressed ? "line-through decoration-[#0b0c0e]/40" : ""}`}
                             >
                                 {getDisplayUrl(url.url)}
                             </a>
-                            <Badge
-                                class={url.addressed
-                                    ? "bg-teal-100 text-teal-800"
-                                    : "bg-amber-100 text-amber-800"}
+                            <span
+                                class="brick-badge-1x {url.addressed
+                                    ? 'brick-badge-ok'
+                                    : 'brick-badge-open'}"
                             >
                                 {url.addressed ? "Addressed" : "Open"}
-                            </Badge>
+                            </span>
                         </div>
 
                         {#if !url.addressed}
-                            <div class="mt-4">
+                            <div class="mt-3.5">
                                 <label
                                     for={`redirect-mobile-${url.id}`}
-                                    class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
+                                    class="mb-1 block text-xs font-extrabold text-[#0b0c0e]"
                                 >
                                     Redirect to
                                 </label>
-                                <Input
+                                <input
                                     id={`redirect-mobile-${url.id}`}
                                     name={`redirect-mobile-${url.id}`}
                                     value={url.redirectTo ?? ""}
                                     placeholder="/"
+                                    class="brick-input font-mono-code py-2 text-xs"
                                     onblur={(event: FocusEvent) =>
                                         updateRedirect(
                                             url.id,
@@ -703,62 +751,68 @@
                                         href={url.baseRedirectUrl}
                                         target="_blank"
                                         rel="noreferrer"
-                                        class="mt-2 inline-flex items-center gap-1 text-base/7 font-medium text-primary sm:text-sm/6"
+                                        class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#1269b5] underline underline-offset-4"
                                     >
                                         Verify target
-                                        <ExternalLink class="size-4" />
+                                        <ExternalLink class="size-3.5" />
                                     </a>
                                 {/if}
                             </div>
                         {:else if url.redirectTo}
-                            <div class="mt-3 text-base/7 text-zinc-600 sm:text-sm/6">
-                                <span class="font-medium text-zinc-900">Redirect:</span>
+                            <div
+                                class="font-mono-code mt-3 text-xs font-semibold text-[#243138]"
+                            >
+                                <span class="font-extrabold text-[#0b0c0e]"
+                                    >Redirect:</span
+                                >
                                 {getDisplayUrl(url.redirectTo)}
                             </div>
                         {/if}
 
-                        <div class="mt-4 flex flex-wrap items-center gap-2">
-                            <Button
+                        <div class="mt-3.5 flex flex-wrap items-center gap-2">
+                            <button
                                 type="button"
-                                variant="outline"
-                                size="sm"
+                                class="brick-btn-sm brick-btn-white px-3 py-1.5 text-xs"
                                 disabled={isChecking}
                                 onclick={() => recheck(url.id)}
                             >
                                 <RotateCw
-                                    class={`size-5 sm:size-4 ${isChecking ? "animate-spin" : ""}`}
+                                    class={`size-3.5 ${isChecking ? "animate-spin" : ""}`}
                                 />
                                 {isChecking ? "Testing" : "Test"}
-                            </Button>
-                            <Button
+                            </button>
+                            <button
                                 type="button"
-                                variant="destructive"
-                                size="icon-sm"
+                                class="brick-btn-sm brick-btn-danger-ghost p-1.5"
                                 aria-label="Remove URL"
                                 onclick={() => removeUrl(url.id)}
                             >
-                                <Trash2 class="size-5 sm:size-4" />
-                            </Button>
+                                <Trash2 class="size-3.5" />
+                            </button>
                         </div>
 
                         {#if isChecking}
-                            <div class="mt-3 text-base/7 text-zinc-600 sm:text-sm/6">
+                            <div class="mt-3 text-xs font-semibold text-[#243138]">
                                 Testing URL...
                             </div>
                         {:else if checkErrors[url.id]}
-                            <div class="mt-3 text-base/7 text-red-700 sm:text-sm/6">
+                            <div class="mt-3 text-xs font-bold text-[#b82621]">
                                 {checkErrors[url.id]}
                             </div>
                         {:else if url.httpResponse}
-                            <div class="mt-3 text-base/7 text-zinc-600 sm:text-sm/6">
+                            <div
+                                class="font-mono-code mt-3 text-xs font-bold text-[#0b0c0e]"
+                            >
                                 Status: {url.httpResponse.status_code}
                                 {#if getRedirectEntries(url.httpResponse).length}
-                                    <ol class="mt-2 list-decimal space-y-1 pl-5">
+                                    <ol
+                                        class="mt-2 space-y-1 text-[11px] font-normal text-[#243138]"
+                                    >
                                         {#each getRedirectEntries(url.httpResponse) as redirect}
                                             <li class="break-all">
                                                 {#if redirect.status_code}
                                                     <span
-                                                        class="mr-1 rounded-full bg-zinc-100 px-1.5 py-0.5 text-xs/5 font-medium text-zinc-700"
+                                                        class="mr-1 rounded border border-[#0b0c0e] bg-[#f2f2f1] px-1 py-0.2 font-bold text-[#0b0c0e]"
                                                     >
                                                         {getStatusCode(
                                                             redirect.status_code,
@@ -777,8 +831,8 @@
             </div>
         </section>
 
-        <section class="mt-6 rounded-lg bg-white p-4 ring-1 ring-zinc-200">
-            <h2 class="text-lg/7 font-semibold text-zinc-950 sm:text-base/7">
+        <section class="brick-surface mt-7 p-4 sm:p-5">
+            <h2 class="text-lg font-extrabold text-[#0b0c0e]">
                 Add URLs to test
             </h2>
             <form
@@ -790,46 +844,63 @@
                 <div>
                     <label
                         for="urls"
-                        class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
+                        class="mb-1.5 block text-sm font-bold text-[#243138]"
                         >URLs, one per line</label
                     >
-                    <Textarea id="urls" name="urls" rows={8} />
+                    <textarea
+                        id="urls"
+                        name="urls"
+                        rows={6}
+                        class="brick-input font-mono-code text-xs"
+                        placeholder="https://example.com/old-page"
+                    ></textarea>
                 </div>
-                <Button type="submit" variant="secondary">Add URLs</Button>
+                <button
+                    type="submit"
+                    class="brick-btn brick-btn-blue px-5 py-2.5 text-sm"
+                >
+                    Add URLs
+                </button>
             </form>
         </section>
     {:else}
         <div
-            class="mt-4 rounded-lg bg-sky-50 px-4 py-3 text-base/7 text-sky-950 ring-1 ring-sky-200 sm:text-sm/6"
+            class="brick-frame-tinted mt-5 px-4 py-3 text-sm font-bold text-[#0b0c0e]"
         >
             Enter a valid base URL before adding URLs.
         </div>
     {/if}
 
-    <section class="mt-6 flex justify-end">
+    <section class="mt-7 flex justify-end">
         <AlertDialog.Root>
             <AlertDialog.Trigger
-                class={buttonVariants({ variant: "destructive" })}
+                class="brick-btn-sm brick-btn-red px-4 py-2.5 text-sm"
             >
                 Archive batch
             </AlertDialog.Trigger>
             <AlertDialog.Content
-                class="mx-4 max-w-[calc(100%-2rem)] bg-white text-zinc-950 ring-zinc-950/10"
+                class="mx-4 max-w-[calc(100%-2rem)] border-2 border-[#0b0c0e] bg-white text-[#0b0c0e] shadow-[0_6px_0_#0b0c0e] sm:rounded-2xl"
             >
                 <AlertDialog.Header>
-                    <AlertDialog.Title class="text-zinc-950">
+                    <AlertDialog.Title class="text-lg font-extrabold text-[#0b0c0e]">
                         Archive batch?
                     </AlertDialog.Title>
-                    <AlertDialog.Description class="text-zinc-600">
+                    <AlertDialog.Description class="font-medium text-[#243138]">
                         This will hide {data.batch.baseUrl ||
                             "this redirect batch"} from your batches list. You can
                         no longer access it from the app after archiving.
                     </AlertDialog.Description>
                 </AlertDialog.Header>
                 <AlertDialog.Footer>
-                    <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+                    <AlertDialog.Cancel
+                        class="brick-btn-sm brick-btn-white px-4 py-2 text-sm"
+                        >Cancel</AlertDialog.Cancel
+                    >
                     <form method="POST" action="?/archive">
-                        <AlertDialog.Action type="submit" variant="destructive">
+                        <AlertDialog.Action
+                            type="submit"
+                            class="brick-btn-sm brick-btn-red px-4 py-2 text-sm"
+                        >
                             Archive batch
                         </AlertDialog.Action>
                     </form>

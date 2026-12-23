@@ -7,10 +7,7 @@
         MAX_CONTACT_NAME_LENGTH,
     } from "#lib/contact.js";
     import { loadTurnstile, TURNSTILE_SITEKEY } from "#lib/turnstile.js";
-    import Button from "#lib/components/ui/button/button.svelte";
-    import Input from "#lib/components/ui/input/input.svelte";
-    import Textarea from "#lib/components/ui/textarea/textarea.svelte";
-    import { Mail, MessageSquare, CheckCircle2 } from "lucide-svelte";
+    import { Mail, MessageSquare, CheckCircle2, ArrowRight } from "lucide-svelte";
 
     let { form } = $props();
 
@@ -48,93 +45,91 @@
     <title>Contact — Redirects Wizard</title>
     <meta
         name="description"
-        content="Questions about redirects, migrations, or pricing? Get in touch with the Redirects Wizard team."
+        content="Questions about redirects, migrations, or getting your team set up? Get in touch with the Redirects Wizard team."
     />
 </svelte:head>
 
-<section
-    class="border-b border-zinc-200 bg-linear-to-b from-teal-50/70 to-white"
->
-    <div class="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 lg:px-8">
-        <h1
-            class="text-4xl font-semibold tracking-tight text-balance text-zinc-950 sm:text-5xl"
-        >
-            Get in touch
-        </h1>
-        <p class="mx-auto mt-5 max-w-2xl text-lg/8 text-pretty text-zinc-600">
-            Have a question about checking redirects, migrating a site, or
-            getting your team set up? We'd love to hear from you.
-        </p>
+<section class="border-b-2 border-[#0b0c0e]">
+    <div class="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div class="brick-frame-tinted max-w-3xl p-6 sm:p-8">
+            <h1
+                class="text-3xl font-extrabold tracking-tight text-balance text-[#0b0c0e] sm:text-5xl/[1.06]"
+            >
+                Get in touch
+            </h1>
+            <p class="mt-3 text-base/relaxed font-medium text-[#243138] sm:text-lg">
+                Have a question about checking redirects, migrating a client
+                site, or wiring up the CLI? Send us a note and we'll get right
+                back to you.
+            </p>
+        </div>
     </div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-5">
-        <!-- Info -->
-        <div class="lg:col-span-2">
-            <h2 class="text-lg/7 font-semibold text-zinc-950">
-                Talk to the team
-            </h2>
-            <p class="mt-2 text-base/7 text-zinc-600">
-                Fill out the form and we'll get back to you. For anything
-                urgent, email is the fastest way to reach us.
-            </p>
-
-            <dl class="mt-8 space-y-6">
-                <div class="flex gap-4">
-                    <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700"
+<section class="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <!-- Info column -->
+        <div class="space-y-4 lg:col-span-5">
+            <div class="brick-frame p-5">
+                <div class="flex items-start gap-3.5">
+                    <span
+                        class="flex size-10 shrink-0 items-center justify-center rounded-lg border-2 border-[#0b0c0e] bg-[#ffcd00] text-[#0b0c0e]"
                     >
                         <Mail class="size-5" />
-                    </div>
+                    </span>
                     <div>
-                        <dt class="text-sm/6 font-semibold text-zinc-950">
-                            Email
-                        </dt>
-                        <dd class="mt-0.5 text-base/7 text-zinc-600">
-                            <a
-                                class="text-teal-700 hover:text-teal-900"
-                                href="mailto:hello@redirectswizard.com"
-                                >hello@redirectswizard.com</a
-                            >
-                        </dd>
+                        <h2 class="text-base font-extrabold text-[#0b0c0e]">
+                            Direct email
+                        </h2>
+                        <p class="mt-1 text-sm font-medium text-[#243138]">
+                            Fastest route for urgent migration questions.
+                        </p>
+                        <a
+                            class="font-mono-code mt-2 inline-block text-sm font-bold text-[#1269b5] underline underline-offset-4 hover:text-[#0b0c0e]"
+                            href="mailto:hello@redirectswizard.com"
+                        >
+                            hello@redirectswizard.com
+                        </a>
                     </div>
                 </div>
-                <div class="flex gap-4">
-                    <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700"
+            </div>
+
+            <div class="brick-frame p-5">
+                <div class="flex items-start gap-3.5">
+                    <span
+                        class="flex size-10 shrink-0 items-center justify-center rounded-lg border-2 border-[#0b0c0e] bg-[#b8e7f8] text-[#0b0c0e]"
                     >
                         <MessageSquare class="size-5" />
-                    </div>
+                    </span>
                     <div>
-                        <dt class="text-sm/6 font-semibold text-zinc-950">
-                            Support
-                        </dt>
-                        <dd class="mt-0.5 text-base/7 text-zinc-600">
-                            Already using Redirects Wizard? Use the in-app
-                            feedback button and we'll see it right away.
-                        </dd>
+                        <h2 class="text-base font-extrabold text-[#0b0c0e]">
+                            In-app support
+                        </h2>
+                        <p class="mt-1 text-sm font-medium text-[#243138]">
+                            Already signed in to Redirects Wizard? Use the
+                            in-app feedback button and we'll see it right away.
+                        </p>
                     </div>
                 </div>
-            </dl>
+            </div>
         </div>
 
-        <!-- Form -->
-        <div class="lg:col-span-3">
-            <div class="rounded-2xl bg-white p-6 ring-1 ring-zinc-200 sm:p-8">
+        <!-- Form column -->
+        <div class="lg:col-span-7">
+            <div class="brick-callout p-6 sm:p-8">
                 {#if form?.success}
                     <div class="flex flex-col items-center py-10 text-center">
                         <div
-                            class="flex size-12 items-center justify-center rounded-full bg-teal-50 text-teal-700"
+                            class="flex size-14 items-center justify-center rounded-xl border-2 border-[#0b0c0e] bg-[#ffcd00] text-[#0b0c0e]"
                         >
-                            <CheckCircle2 class="size-6" />
+                            <CheckCircle2 class="size-7" />
                         </div>
-                        <h2 class="mt-4 text-lg/7 font-semibold text-zinc-950">
+                        <h2 class="mt-4 text-xl font-extrabold text-[#0b0c0e]">
                             Thanks — we got your message
                         </h2>
-                        <p class="mt-1 max-w-sm text-base/7 text-zinc-600">
-                            We'll get back to you at the email you provided as
-                            soon as we can.
+                        <p class="mt-2 max-w-sm text-base font-medium text-[#243138]">
+                            We'll reply to the email you provided as soon as we
+                            can.
                         </p>
                     </div>
                 {:else}
@@ -153,7 +148,9 @@
                                         result.type !== "success" &&
                                         contactWidgetId !== undefined
                                     ) {
-                                        window.turnstile?.reset(contactWidgetId);
+                                        window.turnstile?.reset(
+                                            contactWidgetId,
+                                        );
                                     }
                                 }
                             };
@@ -162,25 +159,31 @@
                         <div>
                             <label
                                 for="name"
-                                class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
-                                >Name</label
+                                class="mb-1.5 block text-sm font-extrabold text-[#0b0c0e]"
                             >
-                            <Input
+                                Name
+                            </label>
+                            <input
                                 id="name"
                                 name="name"
+                                type="text"
                                 autocomplete="name"
                                 value={form?.name ?? ""}
                                 maxlength={MAX_CONTACT_NAME_LENGTH}
                                 required
+                                class="brick-input"
+                                placeholder="Alex Rivera"
                             />
                         </div>
+
                         <div>
                             <label
                                 for="email"
-                                class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
-                                >Email</label
+                                class="mb-1.5 block text-sm font-extrabold text-[#0b0c0e]"
                             >
-                            <Input
+                                Email
+                            </label>
+                            <input
                                 id="email"
                                 name="email"
                                 type="email"
@@ -188,33 +191,47 @@
                                 value={form?.email ?? ""}
                                 maxlength={MAX_CONTACT_EMAIL_LENGTH}
                                 required
+                                class="brick-input"
+                                placeholder="alex@agency.com"
                             />
                         </div>
+
                         <div>
                             <label
                                 for="message"
-                                class="mb-1 block text-base/6 font-medium text-zinc-900 sm:text-sm/6"
-                                >Message</label
+                                class="mb-1.5 block text-sm font-extrabold text-[#0b0c0e]"
                             >
-                            <Textarea
+                                Message
+                            </label>
+                            <textarea
                                 id="message"
                                 name="message"
                                 rows={5}
-                                placeholder="Tell us what you're working on…"
-                                value={form?.message ?? ""}
+                                placeholder="Tell us what you're migrating…"
                                 maxlength={MAX_CONTACT_MESSAGE_LENGTH}
                                 required
-                            />
+                                class="brick-input"
+                            >{form?.message ?? ""}</textarea>
                         </div>
+
                         <div bind:this={turnstileContainer}></div>
+
                         {#if form?.error}
-                            <p class="text-base/7 text-red-700 sm:text-sm/6">
+                            <p
+                                class="rounded-lg border-2 border-[#0b0c0e] bg-[#fee2e2] px-3.5 py-2.5 text-sm font-bold text-[#991b1b]"
+                            >
                                 {form.error}
                             </p>
                         {/if}
-                        <Button type="submit" disabled={submitting}>
+
+                        <button
+                            type="submit"
+                            disabled={submitting}
+                            class="brick-btn brick-btn-red px-6 py-3 text-base disabled:opacity-60"
+                        >
                             {submitting ? "Sending…" : "Send message"}
-                        </Button>
+                            <ArrowRight class="size-4" />
+                        </button>
                     </form>
                 {/if}
             </div>

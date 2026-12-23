@@ -1,99 +1,97 @@
 <script lang="ts">
-    import Button from "#lib/components/ui/button/button.svelte";
-    import {
-        ArrowRight,
-        ListChecks,
-        FileCode2,
-        Camera,
-        Gauge,
-        FolderPlus,
-        ShieldCheck,
-        Search,
-        RotateCw,
-        CheckCircle2,
-    } from "lucide-svelte";
+    import { ArrowRight, Check, Terminal } from "lucide-svelte";
 
     let { data } = $props();
 
     const primaryCta = $derived(
         data.user
             ? { href: "/dashboard", label: "Go to dashboard" }
-            : { href: "/register", label: "Get started free" },
+            : { href: "/register", label: "Start checking redirects" },
     );
 
-    const sections = [
+    const spreads = [
         {
-            icon: ListChecks,
-            title: "Bulk redirect checking",
-            body: "Paste in your full list of legacy URLs and Redirects Wizard follows each one against your dev or staging site. You see the final destination, the HTTP status code, and whether the redirect resolves the way you expect — all in one pass.",
+            step: "01",
+            title: "Bulk redirect checking & chain inspection",
+            windowTitle: "BATCH INSPECTOR · /batch/1",
+            badge: "HTTP 301 / 404",
+            image: "/images/screenshots/batch-chains.png",
+            alt: "Actual Redirects Wizard URL table showing Open 404 URLs with editable Redirect to targets alongside Addressed 301 to 200 redirect chains",
+            body: "Paste your full list of legacy production URLs and Redirects Wizard follows each request against your dev, staging, or live base URL. Every row shows the final HTTP status code, the hop-by-hop redirect chain, and an inline target field for anything still returning 404.",
             points: [
-                "Check entire URL lists in a single batch",
-                "See the resolved destination for every request",
-                "Spot redirect chains, loops, and dead ends instantly",
+                "Follow every hop to spot 301/302 chains and dead-end 404s",
+                "Filter with Hide addressed or Hide pending while working down open URLs",
+                "Recheck a single URL with Test or run Recheck unaddressed in one click",
             ],
         },
         {
-            icon: FileCode2,
-            title: "Redirect rules for your stack",
-            body: "Once your redirects are verified, export clean rules that are ready to drop straight into your server config — whether you run Apache, nginx, Caddy, Netlify, Next.js, or Astro. No hand-editing, no typos — just copy and ship.",
+            step: "02",
+            title: "Copy-paste redirect rules for 6 stacks",
+            windowTitle: "VIEW REDIRECTS · 6 FORMATS",
+            badge: "COPY-READY",
+            image: "/images/screenshots/export-rules.png",
+            alt: "Actual Redirects Wizard export modal showing Apache .htaccess, nginx, Caddyfile, Netlify _redirects, Next.js, and Astro tabs with generated nginx 301 rules",
+            body: "Open View redirects from any batch to export clean, production-ready rules generated directly from your mapped targets. Switch between Apache (.htaccess), nginx, Caddyfile, Netlify (_redirects), Next.js, and Astro without hand-editing syntax.",
             points: [
-                "Output for Apache (.htaccess), nginx, Caddy, Netlify, Next.js, and Astro",
-                "Generated only from verified redirects",
-                "Copy straight into your config or redirects file",
+                "Six native server and framework formats out of the box",
+                "Clean 301 permanent redirect syntax ready to paste into your config",
+                "One-click Copy to clipboard with instant confirmation",
             ],
         },
         {
-            icon: Camera,
-            title: "Destination screenshots",
-            body: "A redirect that returns a 200 isn't always the right page. Redirects Wizard captures a screenshot of each destination so you can confirm visitors land on the page you intended — not a generic homepage or error screen.",
+            step: "03",
+            title: "Batch dashboard with live Playwright thumbnails",
+            windowTitle: "/dashboard · REDIRECT BATCHES",
+            badge: "LIVE THUMBNAILS",
+            image: "/images/screenshots/dashboard.png",
+            alt: "Actual Redirects Wizard dashboard displaying client migration batches with captured site thumbnails, addressed progress bars, and summary metrics",
+            body: "Manage multiple client migrations side by side. Each batch automatically captures a live thumbnail of its target site with Playwright, displays addressed versus pending progress bars, and lets you search by URL or sort by remaining work.",
             points: [
-                "Automatic screenshot capture per batch",
-                "Refresh any screenshot on demand",
-                "Catch soft 404s and wrong-page redirects",
+                "Automatic site thumbnail capture per batch, plus manual refresh or upload",
+                "At-a-glance totals for batches, completed migrations, and pending URLs",
+                "Search by domain and sort by most recent, name, or needs work",
             ],
         },
         {
-            icon: Gauge,
-            title: "Progress tracking",
-            body: "Every batch shows how many redirects are addressed versus still pending, with a clear progress bar. Mark redirects as handled as you work through them, and always know exactly what's left before launch.",
+            step: "04",
+            title: "Switch base URLs from dev to staging to live",
+            windowTitle: "BASE URL · STAGING -> PROD",
+            badge: "PRE & POST LAUNCH",
+            image: "/images/screenshots/batch-checker.png",
+            alt: "Actual Redirects Wizard batch header showing editable Base URL field, Update URL button, and Total, Addressed, and Open counters",
+            body: "Start verifying redirects against a preview or staging URL before launch. On go-live day, update the batch's Base URL to the live production domain and recheck the entire list to confirm your server rules are active in production.",
             points: [
-                "Addressed vs. pending counts per batch",
-                "Visual progress bars at a glance",
-                "Filter, search, and sort by what needs work",
+                "Point one batch at dev, staging, or production without re-entering URLs",
+                "Recheck all URLs after DNS cutover for zero post-launch surprises",
+                "Verify every target link directly in a new tab before deploying",
             ],
         },
     ];
 
-    const grid = [
+    const cliCommands = [
         {
-            icon: FolderPlus,
-            title: "Organized batches",
-            body: "Group redirects by project, migration, or client and return to any batch later.",
+            cmd: "./scripts/redirects.ts batches",
+            desc: "List batches with URL, unresolved, and untargeted counts",
         },
         {
-            icon: Search,
-            title: "Search & sort",
-            body: "Find batches by URL and sort by most recent, name, or what still needs work.",
+            cmd: "./scripts/redirects.ts batch create <base-url>",
+            desc: "Create a new migration batch for a dev, staging, or live URL",
         },
         {
-            icon: RotateCw,
-            title: "On-demand refresh",
-            body: "Re-run a check or re-capture a screenshot any time the target site changes.",
+            cmd: "cat old-urls.txt | ./scripts/redirects.ts urls add <id>",
+            desc: "Bulk-import legacy production URLs straight from stdin",
         },
         {
-            icon: ShieldCheck,
-            title: "SEO protection",
-            body: "Preserve link equity and rankings by verifying every redirect before go-live.",
+            cmd: "./scripts/redirects.ts batch <id> --filter unresolved",
+            desc: "List only URLs that still return 404 or need targets",
         },
         {
-            icon: CheckCircle2,
-            title: "Status codes",
-            body: "See 301, 302, 404, and everything in between so you redirect with the right code.",
+            cmd: "./scripts/redirects.ts batch redirects <id> --format nginx",
+            desc: "Print generated rules for Apache, nginx, Caddy, Netlify, Next.js, or Astro",
         },
         {
-            icon: Gauge,
-            title: "Launch confidence",
-            body: "Walk into launch day with a verified, exportable record of every redirect.",
+            cmd: "./scripts/redirects.ts batch check <id> --json",
+            desc: "Re-request URLs and emit machine-readable JSON for CI or AI agents",
         },
     ];
 </script>
@@ -102,141 +100,202 @@
     <title>Features — Redirects Wizard</title>
     <meta
         name="description"
-        content="Bulk redirect checks, multi-platform redirect rules for Apache, nginx, Caddy, Netlify, Next.js, and Astro, destination screenshots, and progress tracking — everything you need to land a site migration."
+        content="See Redirects Wizard in action with real screenshots: bulk redirect checking, 6-stack rule export, Playwright site thumbnails, base URL switching, and a full CLI."
     />
 </svelte:head>
 
-<!-- Header -->
-<section
-    class="border-b border-zinc-200 bg-linear-to-b from-teal-50/70 to-white"
->
-    <div class="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 lg:px-8">
-        <h1
-            class="mx-auto max-w-[22ch] text-4xl font-semibold tracking-tight text-balance text-zinc-950 sm:text-5xl"
+<!-- Header Spread -->
+<section class="border-b-2 border-[#0b0c0e]">
+    <div class="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div
+            class="brick-frame-tinted flex flex-col items-start justify-between gap-6 p-6 sm:p-8 lg:flex-row lg:items-end lg:p-10"
         >
-            Built to check redirects, end to end
-        </h1>
-        <p class="mx-auto mt-5 max-w-2xl text-lg/8 text-pretty text-zinc-600">
-            From verifying a thousand legacy URLs to exporting the redirect
-            rules that make them work — every step lives in one place.
-        </p>
-        <div class="mt-8 flex justify-center">
-            <Button href={primaryCta.href} size="lg">
-                {primaryCta.label}
-                <ArrowRight class="size-4" />
-            </Button>
+            <div class="max-w-2xl">
+                <h1
+                    class="text-3xl font-extrabold tracking-tight text-balance text-[#0b0c0e] sm:text-5xl/[1.06]"
+                >
+                    Every redirect tool in one manual
+                </h1>
+                <p
+                    class="mt-4 text-base/relaxed font-medium text-[#243138] sm:text-lg"
+                >
+                    Real captures from the running app — from pasting legacy
+                    URLs and inspecting HTTP chains to exporting clean server
+                    rules and scripting migrations via the CLI.
+                </p>
+            </div>
+            <div class="flex shrink-0 flex-wrap gap-3">
+                <a
+                    href={primaryCta.href}
+                    class="brick-btn brick-btn-red px-5 py-3 text-sm sm:text-base"
+                >
+                    {primaryCta.label}
+                    <ArrowRight class="size-4" />
+                </a>
+                <a
+                    href="#cli-reference"
+                    class="brick-btn brick-btn-white px-5 py-3 text-sm sm:text-base"
+                >
+                    CLI reference
+                </a>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- Alternating sections -->
-<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    {#each sections as section, i (section.title)}
-        <section
-            class="grid items-center gap-10 border-b border-zinc-100 py-20 lg:grid-cols-2 lg:gap-16"
-        >
-            <div class={i % 2 === 1 ? "lg:order-2" : ""}>
+<!-- Numbered Feature Spreads with Real Screenshots -->
+{#each spreads as spread, i (spread.step)}
+    <section
+        class="border-b-2 border-[#0b0c0e] {i % 2 === 1 ? 'bg-[#daf2f7]/80' : ''}"
+    >
+        <div class="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+            <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
                 <div
-                    class="flex size-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700"
+                    class="min-w-0 lg:col-span-5 {i % 2 === 1 ? 'lg:order-2' : ''}"
                 >
-                    <section.icon class="size-6" />
-                </div>
-                <h2
-                    class="mt-5 text-2xl font-semibold tracking-tight text-balance text-zinc-950"
-                >
-                    {section.title}
-                </h2>
-                <p class="mt-3 text-lg/8 text-pretty text-zinc-600">
-                    {section.body}
-                </p>
-                <ul role="list" class="mt-6 space-y-3">
-                    {#each section.points as point (point)}
-                        <li
-                            class="flex items-start gap-3 text-base/7 text-zinc-700"
+                    <div class="flex items-baseline gap-4">
+                        <span
+                            class="brick-step-numeral text-5xl sm:text-6xl"
+                            aria-hidden="true"
                         >
-                            <CheckCircle2
-                                class="mt-1 size-5 shrink-0 text-teal-600"
-                            />
-                            {point}
-                        </li>
-                    {/each}
-                </ul>
-            </div>
-            <div class={i % 2 === 1 ? "lg:order-1" : ""}>
+                            {spread.step}
+                        </span>
+                        <h2
+                            class="text-2xl font-extrabold tracking-tight text-balance text-[#0b0c0e] sm:text-3xl"
+                        >
+                            {spread.title}
+                        </h2>
+                    </div>
+
+                    <p class="mt-4 text-base/relaxed font-medium text-[#243138]">
+                        {spread.body}
+                    </p>
+
+                    <ul class="mt-6 space-y-2.5">
+                        {#each spread.points as point (point)}
+                            <li
+                                class="brick-frame flex items-start gap-3 p-3 text-sm font-semibold text-[#0b0c0e]"
+                            >
+                                <span
+                                    class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-[#0b0c0e] bg-[#ffcd00]"
+                                >
+                                    <Check class="size-3.5 text-[#0b0c0e]" />
+                                </span>
+                                <span>{point}</span>
+                            </li>
+                        {/each}
+                    </ul>
+                </div>
+
                 <div
-                    class="aspect-4/3 rounded-2xl bg-linear-to-br from-teal-100 via-teal-50 to-white ring-1 ring-zinc-200"
+                    class="min-w-0 lg:col-span-7 {i % 2 === 1 ? 'lg:order-1' : ''}"
                 >
-                    <div class="flex h-full items-center justify-center">
-                        <section.icon class="size-20 text-teal-600/40" />
+                    <div class="brick-window">
+                        <div class="brick-window-bar">
+                            <div class="flex items-center gap-1.5">
+                                <span
+                                    class="size-2.5 rounded-full border-[1.5px] border-[#0b0c0e] bg-[#e43c37]"
+                                ></span>
+                                <span
+                                    class="size-2.5 rounded-full border-[1.5px] border-[#0b0c0e] bg-[#ffcd00]"
+                                ></span>
+                                <span
+                                    class="size-2.5 rounded-full border-[1.5px] border-[#0b0c0e] bg-[#0d7c5f]"
+                                ></span>
+                            </div>
+                            <span
+                                class="font-mono-code truncate text-xs font-bold text-[#0b0c0e]"
+                            >
+                                {spread.windowTitle}
+                            </span>
+                            <span class="brick-badge-1x bg-[#fff6cc]"
+                                >{spread.badge}</span
+                            >
+                        </div>
+                        <img
+                            src={spread.image}
+                            alt={spread.alt}
+                            class="block w-full bg-white"
+                            width="2880"
+                            height="1800"
+                            loading={i === 0 ? "eager" : "lazy"}
+                        />
                     </div>
                 </div>
             </div>
-        </section>
-    {/each}
-</div>
-
-<!-- Grid of smaller features -->
-<section class="bg-zinc-50">
-    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-            <h2
-                class="text-3xl font-semibold tracking-tight text-balance text-zinc-950"
-            >
-                And the details that save you time
-            </h2>
         </div>
-        <dl class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {#each grid as item (item.title)}
-                <div class="rounded-2xl bg-white p-6 ring-1 ring-zinc-200">
-                    <div
-                        class="flex size-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700"
-                    >
-                        <item.icon class="size-5" />
+    </section>
+{/each}
+
+<!-- Spread 05: CLI Reference -->
+<section id="cli-reference" class="border-b-2 border-[#0b0c0e]">
+    <div class="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div class="flex items-baseline gap-4">
+            <span
+                class="brick-step-numeral text-5xl sm:text-6xl"
+                aria-hidden="true"
+            >
+                05
+            </span>
+            <div>
+                <h2
+                    class="text-2xl font-extrabold tracking-tight text-balance text-[#0b0c0e] sm:text-3xl"
+                >
+                    First-class CLI for scripting &amp; AI agents
+                </h2>
+                <p class="mt-2 max-w-2xl text-base/relaxed font-medium text-[#243138]">
+                    Every batch and URL operation in the web UI is also
+                    available from <code>scripts/redirects.ts</code> with
+                    <code>--json</code> output and stdin piping.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
+            {#each cliCommands as item (item.cmd)}
+                <div class="brick-frame flex min-w-0 flex-col justify-between p-4">
+                    <div class="flex items-center gap-2 text-xs font-bold text-[#243138]">
+                        <Terminal class="size-3.5 text-[#0b0c0e]" />
+                        <span>{item.desc}</span>
                     </div>
-                    <dt class="mt-4 text-base/7 font-semibold text-zinc-950">
-                        {item.title}
-                    </dt>
-                    <dd class="mt-1.5 text-base/7 text-zinc-600">
-                        {item.body}
-                    </dd>
+                    <pre
+                        class="font-mono-code mt-3 overflow-x-auto rounded-lg border-2 border-[#0b0c0e] bg-[#17191c] px-3 py-2.5 text-xs text-[#f2f2f1]"><code>{item.cmd}</code></pre>
                 </div>
             {/each}
-        </dl>
+        </div>
     </div>
 </section>
 
-<!-- CTA -->
-<section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+<!-- Bottom CTA -->
+<section class="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8">
     <div
-        class="overflow-hidden rounded-3xl bg-teal-700 px-6 py-16 text-center sm:px-16"
+        class="brick-callout flex flex-col items-start justify-between gap-6 bg-white p-8 sm:p-10 lg:flex-row lg:items-center"
     >
-        <h2
-            class="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-balance text-white"
-        >
-            Ready to verify your redirects?
-        </h2>
-        <p class="mx-auto mt-4 max-w-xl text-lg/8 text-pretty text-teal-50">
-            Create your first batch and see exactly where every URL lands.
-        </p>
-        <div
-            class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
-        >
-            <Button
+        <div class="max-w-xl">
+            <h2
+                class="text-2xl font-extrabold tracking-tight text-balance text-[#0b0c0e] sm:text-3xl"
+            >
+                Ready to verify your next migration?
+            </h2>
+            <p class="mt-2 text-base font-medium text-[#243138]">
+                Free to use. Create your first batch and check every legacy URL
+                before go-live.
+            </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <a
                 href={primaryCta.href}
-                size="lg"
-                class="bg-white text-teal-800 hover:bg-teal-50"
+                class="brick-btn brick-btn-red px-6 py-3 text-base"
             >
                 {primaryCta.label}
                 <ArrowRight class="size-4" />
-            </Button>
-            <Button
+            </a>
+            <a
                 href="/contact"
-                size="lg"
-                variant="outline"
-                class="border-teal-400 bg-transparent text-white hover:bg-teal-600 hover:text-white"
+                class="brick-btn brick-btn-white px-5 py-3 text-base"
             >
                 Talk to us
-            </Button>
+            </a>
         </div>
     </div>
 </section>

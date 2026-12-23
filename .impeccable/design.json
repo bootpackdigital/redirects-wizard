@@ -1,0 +1,202 @@
+{
+    "schemaVersion": 2,
+    "generatedAt": "2026-12-23T22:12:00Z",
+    "title": "Design System: Redirects Wizard Marketing",
+    "seededFrom": {
+        "world": "games-toys-physics-play-brick-build-instructions",
+        "seed": "seed:0263495b2f05dc7f"
+    },
+    "extensions": {
+        "colorMeta": {
+            "brick-sky": {
+                "role": "primary",
+                "displayName": "Instruction Sky Blue",
+                "canonical": "#b8e7f8",
+                "tonalRamp": [
+                    "#0b2b38",
+                    "#13475c",
+                    "#1d6785",
+                    "#358eb3",
+                    "#64b6db",
+                    "#96d7f2",
+                    "#b8e7f8",
+                    "#daf2f7"
+                ]
+            },
+            "brick-red": {
+                "role": "primary",
+                "displayName": "Brick Red",
+                "canonical": "#d4322d",
+                "tonalRamp": [
+                    "#450c0a",
+                    "#781714",
+                    "#a8211c",
+                    "#b82621",
+                    "#d4322d",
+                    "#e85d58",
+                    "#f49b98",
+                    "#fde2e1"
+                ]
+            },
+            "brick-yellow": {
+                "role": "secondary",
+                "displayName": "Build Yellow",
+                "canonical": "#ffcd00",
+                "tonalRamp": [
+                    "#423400",
+                    "#755d00",
+                    "#a88600",
+                    "#d9ad00",
+                    "#ffcd00",
+                    "#ffdb4d",
+                    "#ffea99",
+                    "#fff6cc"
+                ]
+            },
+            "brick-blue": {
+                "role": "secondary",
+                "displayName": "Accent Blue",
+                "canonical": "#1269b5",
+                "tonalRamp": [
+                    "#07243d",
+                    "#0b3d69",
+                    "#0d5391",
+                    "#1269b5",
+                    "#3588d4",
+                    "#6bace6",
+                    "#a8d2f5",
+                    "#e0f0fc"
+                ]
+            },
+            "brick-ink": {
+                "role": "neutral",
+                "displayName": "Ink Black",
+                "canonical": "#0b0c0e",
+                "tonalRamp": [
+                    "#0b0c0e",
+                    "#17191c",
+                    "#243138",
+                    "#47555e",
+                    "#76848c",
+                    "#a8b3b9",
+                    "#d8dfe3",
+                    "#f2f2f1"
+                ]
+            }
+        },
+        "typographyMeta": {
+            "display": { "displayName": "Display", "purpose": "Primary hero H1 headlines." },
+            "step-numeral": {
+                "displayName": "Step Numeral",
+                "purpose": "Oversized 01-05 numbered spread anchors."
+            },
+            "headline": { "displayName": "Headline", "purpose": "Spread section headings." },
+            "body": {
+                "displayName": "Body",
+                "purpose": "Direct migration copy and feature explanations."
+            },
+            "code": {
+                "displayName": "Code & Labels",
+                "purpose": "1:1 badges, HTTP codes, server rules, and CLI commands."
+            }
+        },
+        "shadows": [
+            {
+                "name": "brick-press-sm",
+                "value": "0 3px 0 #0b0c0e",
+                "purpose": "Mechanical click-down base on buttons."
+            },
+            {
+                "name": "brick-press-md",
+                "value": "0 4px 0 #0b0c0e",
+                "purpose": "Grounded solid ink base on screenshot windows and 1:1 call-outs."
+            }
+        ],
+        "motion": [
+            {
+                "name": "brick-click",
+                "value": "120ms cubic-bezier(0.22, 1, 0.36, 1)",
+                "purpose": "Crisp 2px button depression onto its ink base."
+            }
+        ],
+        "breakpoints": [
+            { "name": "sm", "value": "640px" },
+            { "name": "md", "value": "768px" },
+            { "name": "lg", "value": "1024px" }
+        ]
+    },
+    "components": [
+        {
+            "name": "Primary Brick Button",
+            "kind": "button",
+            "refersTo": "button-primary",
+            "description": "Primary conversion CTA with mechanical click-down ink base.",
+            "html": "<button class=\"ds-btn-red\">Check redirects free →</button>",
+            "css": ".ds-btn-red { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border:2px solid #0b0c0e; border-radius:10px; background:#d4322d; color:#ffffff; font-family:'Noto Sans',sans-serif; font-weight:700; font-size:15px; line-height:1; box-shadow:0 3px 0 #0b0c0e; cursor:pointer; transition:transform 120ms cubic-bezier(0.22,1,0.36,1), box-shadow 120ms cubic-bezier(0.22,1,0.36,1), background-color 120ms ease; } .ds-btn-red:hover { background:#b82621; transform:translateY(-1px); box-shadow:0 4px 0 #0b0c0e; } .ds-btn-red:active { transform:translateY(2px); box-shadow:0 1px 0 #0b0c0e; } .ds-btn-red:focus-visible { outline:3px solid #1269b5; outline-offset:2px; }"
+        },
+        {
+            "name": "Secondary Brick Button",
+            "kind": "button",
+            "refersTo": "button-secondary",
+            "description": "Paper-white keylined secondary action button.",
+            "html": "<button class=\"ds-btn-white\">Run via CLI</button>",
+            "css": ".ds-btn-white { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border:2px solid #0b0c0e; border-radius:10px; background:#ffffff; color:#0b0c0e; font-family:'Noto Sans',sans-serif; font-weight:700; font-size:15px; line-height:1; box-shadow:0 3px 0 #0b0c0e; cursor:pointer; transition:transform 120ms cubic-bezier(0.22,1,0.36,1), box-shadow 120ms cubic-bezier(0.22,1,0.36,1), background-color 120ms ease; } .ds-btn-white:hover { background:#fff6cc; transform:translateY(-1px); box-shadow:0 4px 0 #0b0c0e; } .ds-btn-white:active { transform:translateY(2px); box-shadow:0 1px 0 #0b0c0e; }"
+        },
+        {
+            "name": "1:1 Inventory Badge",
+            "kind": "chip",
+            "refersTo": "badge-1x",
+            "description": "Monospace 1x quantity or status call-out chip.",
+            "html": "<span class=\"ds-badge\">1x</span> <span class=\"ds-badge ds-badge-y\">LIVE UI</span>",
+            "css": ".ds-badge { display:inline-flex; align-items:center; justify-content:center; padding:2px 7px; border:1.5px solid #0b0c0e; border-radius:6px; background:#f2f2f1; color:#0b0c0e; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; } .ds-badge-y { background:#fff6cc; }"
+        },
+        {
+            "name": "Keylined Text Input",
+            "kind": "input",
+            "description": "High-contrast 2px keylined input with accent-blue focus ring.",
+            "html": "<input class=\"ds-input\" placeholder=\"alex@agency.com\" />",
+            "css": ".ds-input { width:100%; max-width:320px; padding:10px 14px; border:2px solid #0b0c0e; border-radius:10px; background:#ffffff; color:#0b0c0e; font-family:'Noto Sans',sans-serif; font-size:15px; } .ds-input::placeholder { color:#52616a; } .ds-input:focus { background:#fffef7; outline:3px solid #1269b5; outline-offset:1px; }"
+        },
+        {
+            "name": "1:1 Rule Call-out Card",
+            "kind": "card",
+            "refersTo": "callout-card",
+            "description": "Zoomed 1:1 code rule call-out connected to screenshots via dashed arrows.",
+            "html": "<div class=\"ds-callout\"><div class=\"ds-callout-head\"><span>1:1 NGINX RULE · REDIRECTS.CONF</span></div><pre class=\"ds-code\">location = /gear/winter-jackets {\n  return 301 /shop/outerwear;\n}</pre></div>",
+            "css": ".ds-callout { border:2px solid #0b0c0e; border-radius:12px; background:#ffffff; padding:16px; box-shadow:0 4px 0 #0b0c0e; max-width:360px; } .ds-callout-head { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:800; color:#0b0c0e; margin-bottom:10px; } .ds-code { margin:0; padding:12px; border:2px solid #0b0c0e; border-radius:8px; background:#17191c; color:#f2f2f1; font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.5; overflow-x:auto; }"
+        }
+    ],
+    "narrative": {
+        "northStar": "The Brick Build-Instruction Manual",
+        "overview": "Redirects Wizard's marketing surfaces treat a website migration like a precision step-by-step build booklet: every legacy URL, HTTP status code, and server redirect rule has an exact seat on the grid. Instead of soft SaaS gradients or abstract SEO promises, the system uses committed instruction-page sky blue, crisp 2px ink-black keylines, oversized step numerals (01-05), 1:1 call-out boxes, and real captured screenshots of the running application.",
+        "keyCharacteristics": [
+            "Sky-blue instruction-page ground ruled with a subtle 32px stud alignment grid.",
+            "Crisp 2px ink-black keylines and zero soft drop shadows — tactile depth comes strictly from solid 3px-4px ink-black click-down bases.",
+            "Real, unretouched retina screenshots of Redirects Wizard mounted inside keylined window frames and linked to 1:1 rule call-outs with dashed assembly arrows.",
+            "Self-hosted variable Noto Sans for bold display numerals and UI paired with JetBrains Mono for HTTP codes, file names, and CLI commands."
+        ],
+        "rules": [
+            {
+                "name": "The Keyline-Over-Shadow Rule",
+                "body": "Never use blurred drop shadows or soft gray cards. Every surface separates from the sky-blue ground with a solid 2px solid #0b0c0e keyline.",
+                "section": "colors"
+            },
+            {
+                "name": "The No-Eyebrow Rule",
+                "body": "Never place decorative uppercase kickers above headings. Oversized step numerals (01, 02) carry sequence when the spread is a literal step; otherwise the heading speaks for itself.",
+                "section": "typography"
+            }
+        ],
+        "dos": [
+            "Do showcase real, captured screenshots of the running Redirects Wizard app inside .brick-window frames with embedded provenance.",
+            "Do keep all Brick Build Instructions styles scoped inside .brick-manual (@layer components) so Tailwind responsive utilities work and (app) routes stay untouched.",
+            "Do pair color with explicit non-color text labels (301, 404, 1x, LIVE UI, COPY-READY).",
+            "Do preserve min-w-0 on every CSS Grid column containing <pre> code blocks so mobile viewports (390px) never overflow horizontally."
+        ],
+        "donts": [
+            "Don't add blurred drop shadows, gradient text, glassmorphism, or decorative eyebrow kickers above headings.",
+            "Don't replace real app screenshots with generic icon boxes or fabricated customer logos/testimonials.",
+            "Don't leak .brick-manual styling into src/routes/(app)/ (dashboard or batch/[id])."
+        ]
+    }
+}
