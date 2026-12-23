@@ -1,32 +1,82 @@
 <script lang="ts">
+    import { onMount } from "svelte";
     import Button from "#lib/components/ui/button/button.svelte";
     import Input from "#lib/components/ui/input/input.svelte";
     import { authClient } from "#lib/auth-client.js";
+    import {
+        loadTurnstile,
+        TURNSTILE_HEADER,
+        TURNSTILE_SITEKEY,
+    } from "#lib/turnstile.js";
 
     let name = $state("");
     let email = $state("");
     let password = $state("");
     let error = $state("");
     let submitting = $state(false);
+    let turnstileContainer = $state<HTMLDivElement | undefined>(undefined);
+    let signupWidgetId: string | undefined;
 
-    async function submit() {
+    onMount(() => {
+        let active = true;
+
+        loadTurnstile()
+            .then((turnstile) => {
+                if (!active || !turnstileContainer) {
+                    return;
+                }
+                signupWidgetId = turnstile.render(turnstileContainer, {
+                    sitekey: TURNSTILE_SITEKEY,
+                    action: "signup",
+                });
+            })
+            .catch(() => {});
+
+        return () => {
+            active = false;
+            if (signupWidgetId !== undefined) {
+                window.turnstile?.remove(signupWidgetId);
+                signupWidgetId = undefined;
+            }
+        };
+    });
+
+    async function submit(form: HTMLFormElement) {
         submitting = true;
         error = "";
 
-        const result = await authClient.signUp.email({
-            name,
-            email,
-            password,
-        });
+        const formToken = new FormData(form).get("cf-turnstile-response");
+        const token =
+            typeof formToken === "string" && formToken.length > 0
+                ? formToken
+                : (window.turnstile?.getResponse(signupWidgetId) ?? "");
 
-        submitting = false;
+        let succeeded = false;
+        try {
+            const result = await authClient.signUp.email({
+                name,
+                email,
+                password,
+                fetchOptions: {
+                    headers: {
+                        [TURNSTILE_HEADER]: token,
+                    },
+                },
+            });
 
-        if (result.error) {
-            error = result.error.message ?? "Registration failed.";
-            return;
+            if (result.error) {
+                error = result.error.message ?? "Registration failed.";
+                return;
+            }
+
+            succeeded = true;
+            window.location.href = "/dashboard";
+        } finally {
+            submitting = false;
+            if (!succeeded && signupWidgetId !== undefined) {
+                window.turnstile?.reset(signupWidgetId);
+            }
         }
-
-        window.location.href = "/dashboard";
     }
 </script>
 
@@ -41,7 +91,7 @@
             class="mt-5 space-y-4"
             onsubmit={(event) => {
                 event.preventDefault();
-                submit();
+                submit(event.currentTarget);
             }}
         >
             <div>
@@ -88,6 +138,7 @@
                     required
                 />
             </div>
+            <div bind:this={turnstileContainer}></div>
             {#if error}
                 <p class="text-base/7 text-red-700 sm:text-sm/6">{error}</p>
             {/if}

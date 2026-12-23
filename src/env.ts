@@ -38,4 +38,13 @@ export const variables = defineEnvVars({
         description: "Path to a Chromium binary for Playwright. Optional.",
         schema: (value) => value,
     },
+    TURNSTILE_SECRET: {
+        description: "Cloudflare Turnstile secret key for server-side siteverify.",
+        schema: (value) => value,
+    },
+    TURNSTILE_HOSTNAMES: {
+        description:
+            "Comma-separated allowlist of expected frontend hostnames returned by Turnstile siteverify.",
+        schema: (value) => value,
+    },
 });

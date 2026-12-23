@@ -6,6 +6,7 @@ import {
 } from "#lib/contact.js";
 import { consumeContactRateLimit } from "#lib/server/contact-rate-limit.js";
 import { sendContactNotification } from "#lib/server/telegram.js";
+import { verifyTurnstileToken } from "#lib/server/turnstile.js";
 import type { Actions } from "./$types";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,8 +17,23 @@ export const actions = {
         const name = String(formData.get("name") ?? "").trim();
         const email = String(formData.get("email") ?? "").trim();
         const message = String(formData.get("message") ?? "").trim();
+        const turnstileToken = formData.get("cf-turnstile-response");
 
         const values = { name, email, message };
+
+        const verified = await verifyTurnstileToken({
+            token: turnstileToken,
+            expectedAction: "contact",
+            remoteip: getClientAddress(),
+            fetch,
+        });
+
+        if (!verified) {
+            return fail(403, {
+                ...values,
+                error: "Verification failed. Please try again.",
+            });
+        }
 
         if (!name || !email || !message) {
             return fail(400, {
