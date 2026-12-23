@@ -1,10 +1,12 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
+    import { onMount } from "svelte";
     import {
         MAX_CONTACT_EMAIL_LENGTH,
         MAX_CONTACT_MESSAGE_LENGTH,
         MAX_CONTACT_NAME_LENGTH,
     } from "#lib/contact.js";
+    import { loadTurnstile, TURNSTILE_SITEKEY } from "#lib/turnstile.js";
     import Button from "#lib/components/ui/button/button.svelte";
     import Input from "#lib/components/ui/input/input.svelte";
     import Textarea from "#lib/components/ui/textarea/textarea.svelte";
@@ -13,6 +15,32 @@
     let { form } = $props();
 
     let submitting = $state(false);
+    let turnstileContainer = $state<HTMLDivElement | undefined>(undefined);
+    let contactWidgetId: string | undefined;
+
+    onMount(() => {
+        let active = true;
+
+        loadTurnstile()
+            .then((turnstile) => {
+                if (!active || !turnstileContainer) {
+                    return;
+                }
+                contactWidgetId = turnstile.render(turnstileContainer, {
+                    sitekey: TURNSTILE_SITEKEY,
+                    action: "contact",
+                });
+            })
+            .catch(() => {});
+
+        return () => {
+            active = false;
+            if (contactWidgetId !== undefined) {
+                window.turnstile?.remove(contactWidgetId);
+                contactWidgetId = undefined;
+            }
+        };
+    });
 </script>
 
 <svelte:head>
@@ -114,9 +142,19 @@
                         class="space-y-5"
                         use:enhance={() => {
                             submitting = true;
-                            return async ({ update }) => {
-                                await update();
-                                submitting = false;
+                            return async ({ result, update }) => {
+                                try {
+                                    await update();
+                                } finally {
+                                    submitting = false;
+                                    if (
+                                        result.type !== "redirect" &&
+                                        result.type !== "success" &&
+                                        contactWidgetId !== undefined
+                                    ) {
+                                        window.turnstile?.reset(contactWidgetId);
+                                    }
+                                }
                             };
                         }}
                     >
@@ -167,6 +205,7 @@
                                 required
                             />
                         </div>
+                        <div bind:this={turnstileContainer}></div>
                         {#if form?.error}
                             <p class="text-base/7 text-red-700 sm:text-sm/6">
                                 {form.error}
