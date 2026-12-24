@@ -82,15 +82,28 @@ ENV NODE_ENV=production \
 # the image has to provide a browser itself or the first capture fails at
 # runtime — with the app otherwise healthy, so nothing would surface it.
 #
-# Installed here rather than pinned to a browser image tag so it always matches
-# the Playwright version bun.lock resolves. --with-deps pulls the shared
-# libraries headless Chromium needs. CHROMIUM_PATH is deliberately left unset:
-# with it empty, screenshots.ts passes executablePath: undefined and Playwright
-# resolves the browser it just installed.
+# The browser build MUST come from the exact playwright-core that bun.lock
+# resolved, because each Playwright release only looks for its own browser
+# revision (playwright 1.66.0 wants chromium build 1259, 1.66.1 wants 1260, ...).
+#
+# Do NOT use `bunx playwright install` here. At this point the runtime stage has
+# no node_modules yet, so bunx ignores bun.lock and downloads the *latest*
+# playwright from npm, installing that release's browser instead. That is what
+# broke production: the image shipped build 1260 (1.66.1) while the app, running
+# the locked 1.66.0, looked for 1259 and every capture failed with "Executable
+# doesn't exist".
+#
+# So copy just the locked playwright-core out of the build stage and run its own
+# CLI. This layer is still cached until playwright-core itself changes, and a
+# lockfile bump moves the browser with it, so the two cannot drift apart.
+# --with-deps pulls the shared libraries headless Chromium needs. CHROMIUM_PATH
+# is deliberately left unset: with it empty, screenshots.ts passes
+# executablePath: undefined and Playwright resolves the browser installed here.
+COPY --from=build /app/node_modules/playwright-core /tmp/playwright-core
 RUN apt-get update \
-    && bunx playwright install --with-deps chromium \
+    && bun /tmp/playwright-core/cli.js install --with-deps chromium \
     && apt-get install -y --no-install-recommends gosu \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* /tmp/playwright-core
 
 # The base image ships an unprivileged `bun` user (uid/gid 1000) but still
 # defaults to root. Copy the tree with that ownership and drop to it, so the
