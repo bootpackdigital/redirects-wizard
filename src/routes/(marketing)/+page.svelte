@@ -152,7 +152,7 @@ cat old-urls.txt | ./scripts/redirects.ts urls add 12
 <!-- SPREAD 01: FIRST VIEWPORT (matches approved Option 1 comp) -->
 <section class="border-b-2 border-[#0b0c0e]">
     <div
-        class="mx-auto max-w-[1280px] px-4 pt-5 pb-6 sm:px-6 lg:px-8 lg:pt-6 lg:pb-8"
+        class="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
     >
         <!-- Upper spread: 01 Numeral + Hero Box (left) | 1:1 Export Formats Inventory (right) -->
         <div
@@ -635,7 +635,7 @@ cat old-urls.txt | ./scripts/redirects.ts urls add 12
 </section>
 
 <!-- FINAL SPREAD: LAUNCH CLEARANCE CTA -->
-<section class="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+<section class="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
     <div
         class="brick-callout flex flex-col items-start justify-between gap-8 bg-white p-8 sm:p-10 lg:flex-row lg:items-center lg:p-12"
     >
