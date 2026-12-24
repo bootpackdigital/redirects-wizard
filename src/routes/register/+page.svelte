@@ -1,5 +1,6 @@
 <script lang="ts">
     import "#lib/styles/brick.css";
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
     import { onMount } from "svelte";
     import { authClient } from "#lib/auth-client.js";
     import {
@@ -81,9 +82,12 @@
     }
 </script>
 
-<svelte:head>
-    <title>Create account — Redirects Wizard</title>
-</svelte:head>
+<SeoMeta
+    title="Create account — Redirects Wizard"
+    description="Create a free Redirects Wizard account to verify legacy URLs against staging and export clean 301 redirect rules for 6 server stacks."
+    ogImage="/images/og/register.png"
+    ogImageAlt="Start checking redirects free with Redirects Wizard"
+/>
 
 <div
     class="brick-manual flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8"

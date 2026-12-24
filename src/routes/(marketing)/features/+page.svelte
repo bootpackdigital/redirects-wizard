@@ -1,4 +1,5 @@
 <script lang="ts">
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
     import { ArrowRight, Check, Terminal } from "lucide-svelte";
 
     let { data } = $props();
@@ -96,13 +97,12 @@
     ];
 </script>
 
-<svelte:head>
-    <title>Features — Redirects Wizard</title>
-    <meta
-        name="description"
-        content="See Redirects Wizard in action with real screenshots: bulk redirect checking, 6-stack rule export, Playwright site thumbnails, base URL switching, and a full CLI."
-    />
-</svelte:head>
+<SeoMeta
+    title="Features — Redirects Wizard"
+    description="See Redirects Wizard in action with real screenshots: bulk redirect checking, 6-stack rule export, Playwright site thumbnails, base URL switching, and a full CLI."
+    ogImage="/images/og/features.png"
+    ogImageAlt="Redirects Wizard features — bulk chain inspection, 6-stack redirect exports, Playwright site thumbnails, and CLI"
+/>
 
 <!-- Header Spread -->
 <section class="border-b-2 border-[#0b0c0e]">

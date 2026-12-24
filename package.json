@@ -13,6 +13,7 @@
         "start": "bun db:migrate && bun ./build/index.js",
         "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --tsgo",
         "cli": "bun scripts/redirects.ts",
+        "og:generate": "bun scripts/generate-og-images.ts",
         "db:generate": "drizzle-kit generate",
         "db:migrate": "drizzle-kit migrate",
         "db:copy-production-to-preview": "bun scripts/copy-production-db-to-preview.ts",

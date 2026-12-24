@@ -1,4 +1,5 @@
 import type { Handle } from "@sveltejs/kit/hooks";
+import { SITE_HOST } from "#lib/seo.js";
 import { verifyTurnstileToken } from "#lib/server/turnstile.js";
 import { TURNSTILE_HEADER } from "#lib/turnstile.js";
 
@@ -44,5 +45,10 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.locals.session = session?.session ?? null;
     event.locals.user = session?.user ?? null;
 
-    return resolve(event);
+    const response = await resolve(event);
+    if (event.url.hostname !== SITE_HOST) {
+        response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+
+    return response;
 };

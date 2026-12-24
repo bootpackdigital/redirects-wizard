@@ -1,10 +1,13 @@
-<svelte:head>
-    <title>Privacy Policy — Redirects Wizard</title>
-    <meta
-        name="description"
-        content="How Redirects Wizard collects, uses, and protects your information."
-    />
-</svelte:head>
+<script lang="ts">
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
+</script>
+
+<SeoMeta
+    title="Privacy Policy — Redirects Wizard"
+    description="How Redirects Wizard collects, uses, and protects your information."
+    ogImage="/images/og/privacy.png"
+    ogImageAlt="Redirects Wizard Privacy Policy"
+/>
 
 <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
     <div class="brick-callout p-6 sm:p-10">

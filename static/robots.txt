@@ -1,2 +1,6 @@
 User-agent: *
-Disallow:
+Disallow: /dashboard
+Disallow: /batch
+Disallow: /api/
+
+Sitemap: https://redirectswizard.com/sitemap.xml

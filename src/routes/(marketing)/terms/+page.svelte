@@ -1,10 +1,13 @@
-<svelte:head>
-    <title>Terms of Service — Redirects Wizard</title>
-    <meta
-        name="description"
-        content="The terms that govern your use of Redirects Wizard."
-    />
-</svelte:head>
+<script lang="ts">
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
+</script>
+
+<SeoMeta
+    title="Terms of Service — Redirects Wizard"
+    description="The terms that govern your use of Redirects Wizard."
+    ogImage="/images/og/terms.png"
+    ogImageAlt="Redirects Wizard Terms of Service"
+/>
 
 <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
     <div class="brick-callout p-6 sm:p-10">

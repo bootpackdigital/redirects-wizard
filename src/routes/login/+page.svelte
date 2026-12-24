@@ -1,5 +1,6 @@
 <script lang="ts">
     import "#lib/styles/brick.css";
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
     import { authClient } from "#lib/auth-client.js";
     import { ArrowRight } from "lucide-svelte";
 
@@ -28,9 +29,12 @@
     }
 </script>
 
-<svelte:head>
-    <title>Sign in — Redirects Wizard</title>
-</svelte:head>
+<SeoMeta
+    title="Sign in — Redirects Wizard"
+    description="Sign in to Redirects Wizard to inspect open 404s, recheck staging URLs, and export verified 301 rules before launch."
+    ogImage="/images/og/login.png"
+    ogImageAlt="Sign in to Redirects Wizard"
+/>
 
 <div
     class="brick-manual flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8"
