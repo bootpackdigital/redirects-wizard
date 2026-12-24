@@ -38,7 +38,7 @@ Purpose-built end-to-end redirect verification and rule generation in one free t
 
 ## Brand Commitments
 
-- Keep the existing wizard-hat + sweeping-redirect-arrow logo mark (`static/favicon.svg`).
+- Logo mark: red (`#d4322d`) line-drawn wizard hat whose crown curves into a redirect arrow, above a flat brim (`static/favicon.svg`). Keep it single-color and simple.
 - Product name: Redirects Wizard (`redirectswizard.com`, contact `hello@redirectswizard.com`).
 - Open to a fresh visual world for the marketing pages.
 
