@@ -1,5 +1,6 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
     import * as Sheet from "#lib/components/ui/sheet/index.js";
     import { urlSortKey } from "#lib/utils.js";
     import {
@@ -72,6 +73,8 @@
         return `/api/screenshot/${batch.id}?v=${version}`;
     }
 </script>
+
+<SeoMeta title="Dashboard — Redirects Wizard" noindex />
 
 <Sheet.Root bind:open={createOpen}>
     <main class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">

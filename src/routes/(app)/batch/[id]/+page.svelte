@@ -1,5 +1,6 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
     import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
     import * as Dialog from "#lib/components/ui/dialog/index.js";
     import {
@@ -242,6 +243,13 @@
         }
     }
 </script>
+
+<SeoMeta
+    title={data.batch.baseUrl
+        ? `${data.batch.baseUrl} — Redirects Wizard`
+        : `Batch #${data.batch.id} — Redirects Wizard`}
+    noindex
+/>
 
 <main class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
     <div

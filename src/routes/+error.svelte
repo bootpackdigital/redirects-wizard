@@ -1,5 +1,6 @@
 <script lang="ts">
     import "#lib/styles/brick.css";
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
     import { page } from "$app/state";
     import {
         ArrowLeft,
@@ -33,11 +34,10 @@
     );
 </script>
 
-<svelte:head>
-    <title>
-        {isNotFound ? "Page not found" : `Error ${status}`} — Redirects Wizard
-    </title>
-</svelte:head>
+<SeoMeta
+    title={`${isNotFound ? "Page not found" : `Error ${status}`} — Redirects Wizard`}
+    noindex
+/>
 
 <div
     class="brick-manual flex min-h-dvh flex-col items-center justify-center px-4 py-16 sm:px-6 lg:px-8"

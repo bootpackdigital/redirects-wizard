@@ -1,4 +1,5 @@
 <script lang="ts">
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
     import { enhance } from "$app/forms";
     import { onMount } from "svelte";
     import {
@@ -41,13 +42,12 @@
     });
 </script>
 
-<svelte:head>
-    <title>Contact — Redirects Wizard</title>
-    <meta
-        name="description"
-        content="Questions about redirects, migrations, or getting your team set up? Get in touch with the Redirects Wizard team."
-    />
-</svelte:head>
+<SeoMeta
+    title="Contact — Redirects Wizard"
+    description="Questions about redirects, migrations, or getting your team set up? Get in touch with the Redirects Wizard team."
+    ogImage="/images/og/contact.png"
+    ogImageAlt="Contact Redirects Wizard — hello@redirectswizard.com"
+/>
 
 <section class="border-b-2 border-[#0b0c0e]">
     <div class="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">

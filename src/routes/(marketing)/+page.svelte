@@ -1,4 +1,6 @@
 <script lang="ts">
+    import SeoMeta from "#lib/components/SeoMeta.svelte";
+    import { SITE_URL } from "#lib/seo.js";
     import {
         ArrowRight,
         Check,
@@ -125,13 +127,27 @@ cat old-urls.txt | ./scripts/redirects.ts urls add 12
     }
 </script>
 
-<svelte:head>
-    <title>Redirects Wizard — Verify every redirect before launch day</title>
-    <meta
-        name="description"
-        content="Bulk-check legacy URLs against your staging site, inspect HTTP 301/404 chains, and export clean redirect rules for Apache, nginx, Caddy, Netlify, Next.js, or Astro — free via web app or CLI."
-    />
-</svelte:head>
+<SeoMeta
+    title="Redirects Wizard — Verify every redirect before launch day"
+    description="Bulk-check legacy URLs against your staging site, inspect HTTP 301/404 chains, and export clean redirect rules for Apache, nginx, Caddy, Netlify, Next.js, or Astro — free via web app or CLI."
+    ogImage="/images/og/home.png"
+    ogImageAlt="Redirects Wizard — Verify every redirect before launch day with bulk HTTP 301/404 chain inspection and 6-stack rule export"
+    jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "Redirects Wizard",
+        url: SITE_URL,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web",
+        description:
+            "Bulk-check legacy URLs against your staging site, inspect HTTP 301/404 chains, and export clean redirect rules for Apache, nginx, Caddy, Netlify, Next.js, or Astro.",
+        offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+        },
+    }}
+/>
 
 <!-- SPREAD 01: FIRST VIEWPORT (matches approved Option 1 comp) -->
 <section class="border-b-2 border-[#0b0c0e]">
