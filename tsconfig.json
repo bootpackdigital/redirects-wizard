@@ -7,6 +7,7 @@
     "include": [
         "vite.config.ts",
         "drizzle.config.ts",
+        "migrate.ts",
         "playwright.config.ts",
         "test",
         "tests",
