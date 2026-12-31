@@ -45,6 +45,7 @@
     let copyMessage = $state("");
     let redirectCount = $state(0);
     let importingSitemap = $state(false);
+    let sitemapCheckMessage = $state("");
 
     $effect(() => {
         urlRows = data.urls;
@@ -220,6 +221,26 @@
 
         checkingAll = false;
         checkMessage = `Checked ${targets.length} URL${targets.length === 1 ? "" : "s"}.`;
+    }
+
+    /** Checks freshly imported sitemap URLs a few at a time. */
+    async function checkImported(ids: number[]) {
+        if (!ids.length || !validBaseUrl) return;
+        const queue = [...ids];
+        let done = 0;
+        sitemapCheckMessage = `Checking imported URLs: 0 of ${ids.length}…`;
+
+        await Promise.all(
+            Array.from({ length: Math.min(6, ids.length) }, async () => {
+                for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
+                    await recheck(id);
+                    done++;
+                    sitemapCheckMessage = `Checking imported URLs: ${done} of ${ids.length}…`;
+                }
+            }),
+        );
+
+        sitemapCheckMessage = `Checked ${ids.length} imported URL${ids.length === 1 ? "" : "s"}.`;
     }
 
     async function updateRedirect(id: number, redirectTo: string) {
@@ -878,9 +899,19 @@
                 class="mt-6 space-y-3 border-t-2 border-dashed border-[#0b0c0e]/20 pt-5"
                 use:enhance={() => {
                     importingSitemap = true;
-                    return async ({ update }) => {
-                        await update({ reset: false });
-                        importingSitemap = false;
+                    sitemapCheckMessage = "";
+                    return async ({ result, update }) => {
+                        try {
+                            await update();
+                        } finally {
+                            importingSitemap = false;
+                        }
+                        if (
+                            result.type === "success" &&
+                            Array.isArray(result.data?.importedIds)
+                        ) {
+                            await checkImported(result.data.importedIds);
+                        }
                     };
                 }}
             >
@@ -893,8 +924,9 @@
                     <input
                         id="sitemapUrl"
                         name="sitemapUrl"
-                        type="url"
+                        type="text"
                         inputmode="url"
+                        autocomplete="url"
                         value={form && "sitemapUrl" in form ? form.sitemapUrl : ""}
                         placeholder="https://example.com/sitemap.xml"
                         class="brick-input font-mono-code text-xs"
@@ -913,6 +945,27 @@
                 >
                     {importingSitemap ? "Importing…" : "Import sitemap"}
                 </button>
+                <div aria-live="polite" class="space-y-2">
+                    {#if form && "sitemapMessage" in form && form.sitemapMessage}
+                        <p
+                            class="rounded-xl border-2 border-[#0b0c0e] bg-[#fff6cc] px-4 py-3 text-sm font-bold text-[#0b0c0e]"
+                        >
+                            {form.sitemapMessage}
+                        </p>
+                    {/if}
+                    {#if form && "sitemapSuccess" in form && form.sitemapSuccess}
+                        <p
+                            class="rounded-xl border-2 border-[#0b0c0e] bg-[#dcfce7] px-4 py-3 text-sm font-bold text-[#065f46]"
+                        >
+                            {form.sitemapSuccess}
+                        </p>
+                    {/if}
+                    {#if sitemapCheckMessage}
+                        <p class="text-sm font-bold text-[#243138]">
+                            {sitemapCheckMessage}
+                        </p>
+                    {/if}
+                </div>
             </form>
         </section>
     {:else}

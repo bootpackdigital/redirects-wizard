@@ -7,7 +7,7 @@ export async function mapWithConcurrency<Item, Result>(
     const results = Array.from({ length: items.length }) as Result[];
     let next = 0;
 
-    const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    const runners = Array.from({ length: Math.min(Math.max(1, limit), items.length) }, async () => {
         while (next < items.length) {
             const index = next++;
             results[index] = await worker(items[index], index);

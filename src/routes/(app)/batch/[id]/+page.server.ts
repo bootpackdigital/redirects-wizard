@@ -10,7 +10,12 @@ import { mapWithConcurrency } from "#lib/server/concurrency.js";
 import { db } from "#lib/server/db.js";
 import { captureScreenshot } from "#lib/server/screenshots.js";
 import { batches, urls } from "#lib/server/schema.js";
-import { MAX_SITEMAP_URLS, SitemapError, fetchSitemapUrls } from "#lib/server/sitemap.js";
+import {
+    MAX_CHILD_SITEMAPS,
+    MAX_SITEMAP_URLS,
+    SitemapError,
+    fetchSitemapUrls,
+} from "#lib/server/sitemap.js";
 import { error, fail, redirect } from "@sveltejs/kit";
 import { and, asc, eq, isNull } from "drizzle-orm";
 
@@ -33,10 +38,10 @@ async function getOwnedBatch(batchId: number, userId: string) {
 
 /**
  * Adds `candidates` to the batch, skipping any already in it (ignoring a
- * trailing slash), then checks each new URL against the batch's base URL.
- * Returns how many URLs were added.
+ * trailing slash). With `check`, each new URL is then checked against the
+ * batch's base URL before returning. Returns the new rows' IDs.
  */
-async function addUrlsToBatch(batch: Batch, candidates: string[]) {
+async function addUrlsToBatch(batch: Batch, candidates: string[], { check }: { check: boolean }) {
     const existing = await db
         .select({ url: urls.url })
         .from(urls)
@@ -51,12 +56,14 @@ async function addUrlsToBatch(batch: Batch, candidates: string[]) {
         fresh.push(candidate);
     }
 
-    if (!fresh.length) return 0;
+    if (!fresh.length) return [];
 
     const created = await db
         .insert(urls)
         .values(fresh.map((url) => ({ batchId: batch.id, url })))
         .returning();
+
+    if (!check) return created.map((row) => row.id);
 
     await mapWithConcurrency(created, CHECK_CONCURRENCY, async (row) => {
         const response = isValidHttpUrl(batch.baseUrl)
@@ -73,7 +80,7 @@ async function addUrlsToBatch(batch: Batch, candidates: string[]) {
             .where(eq(urls.id, row.id));
     });
 
-    return created.length;
+    return created.map((row) => row.id);
 }
 
 function pluralUrls(count: number) {
@@ -150,22 +157,28 @@ export const actions = {
             return fail(400, { message: "Add at least one valid URL." });
         }
 
-        const added = await addUrlsToBatch(batch, candidates);
+        const added = (await addUrlsToBatch(batch, candidates, { check: true })).length;
 
         return { success: `${pluralUrls(added)} added.` };
     },
 
     importSitemap: async ({ locals, params, request }) => {
-        if (!locals.user) return fail(401, { message: "You must be signed in." });
+        if (!locals.user) return fail(401, { sitemapMessage: "You must be signed in." });
 
         const batch = await getOwnedBatch(Number(params.id), locals.user.id);
         const formData = await request.formData();
-        const sitemapUrl = normalizeUrlInput(String(formData.get("sitemapUrl") ?? ""));
+        const input = String(formData.get("sitemapUrl") ?? "").trim();
+        // normalizeUrlInput adds http:// to scheme-less input; anything that
+        // already names another scheme (ftp://, file://) is rejected outright.
+        const sitemapUrl =
+            /^[a-z][a-z\d+.-]*:\/\//i.test(input) && !/^https?:\/\//i.test(input)
+                ? ""
+                : normalizeUrlInput(input);
 
         if (!sitemapUrl || !isValidHttpUrl(sitemapUrl)) {
             return fail(400, {
-                sitemapUrl,
-                message: "Enter a valid sitemap URL including http:// or https://.",
+                sitemapUrl: input,
+                sitemapMessage: "Enter a valid sitemap URL starting with http:// or https://.",
             });
         }
 
@@ -174,33 +187,42 @@ export const actions = {
             result = await fetchSitemapUrls(sitemapUrl);
         } catch (error) {
             if (error instanceof SitemapError) {
-                return fail(400, { sitemapUrl, message: error.message });
+                return fail(400, { sitemapUrl: input, sitemapMessage: error.message });
             }
             console.error("[sitemap] import failed", error);
-            return fail(500, { sitemapUrl, message: "Could not import the sitemap." });
+            return fail(500, {
+                sitemapUrl: input,
+                sitemapMessage: "Could not import the sitemap.",
+            });
         }
 
         if (!result.urls.length) {
-            return fail(400, { sitemapUrl, message: "No page URLs were found in that sitemap." });
+            return fail(400, {
+                sitemapUrl: input,
+                sitemapMessage: "No page URLs were found in that sitemap.",
+            });
         }
 
-        const added = await addUrlsToBatch(batch, result.urls);
-        const skipped = result.urls.length - added;
+        // Checking up to 500 URLs here would outlast the request timeout, so
+        // the rows are added unchecked and the page checks them afterwards
+        // through the per-URL check endpoint.
+        const importedIds = await addUrlsToBatch(batch, result.urls, { check: false });
+        const skipped = result.urls.length - importedIds.length;
         const notes = [
-            `${pluralUrls(added)} added from the sitemap.`,
+            `${pluralUrls(importedIds.length)} added from the sitemap.`,
             skipped ? `${pluralUrls(skipped)} already in this batch.` : "",
             result.truncated
                 ? `The sitemap lists more than ${MAX_SITEMAP_URLS} pages; only the first ${MAX_SITEMAP_URLS} were imported.`
                 : "",
             result.skippedSitemaps
-                ? "Some child sitemaps were not fetched because the index lists too many."
+                ? `Some child sitemaps were skipped to stay within the import limits (${MAX_CHILD_SITEMAPS} sitemaps, 30 seconds).`
                 : "",
             result.failedSitemaps.length
                 ? `${result.failedSitemaps.length} child sitemap${result.failedSitemaps.length === 1 ? "" : "s"} could not be read.`
                 : "",
         ];
 
-        return { success: notes.filter(Boolean).join(" ") };
+        return { sitemapSuccess: notes.filter(Boolean).join(" "), importedIds };
     },
 
     archive: async ({ locals, params }) => {
