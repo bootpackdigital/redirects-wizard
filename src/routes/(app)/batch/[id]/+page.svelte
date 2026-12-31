@@ -589,6 +589,18 @@
                                         >
                                             {getDisplayUrl(url.url)}
                                         </a>
+                                        {#if url.baseUrl}
+                                            <a
+                                                href={url.baseUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#1269b5] underline underline-offset-4"
+                                                title={url.baseUrl}
+                                            >
+                                                Open on base URL
+                                                <ExternalLink class="size-3.5" />
+                                            </a>
+                                        {/if}
                                     </td>
                                     <td class="px-4 py-3.5 align-top">
                                         {#if !url.addressed}
@@ -753,6 +765,17 @@
                                 {url.addressed ? "Addressed" : "Open"}
                             </span>
                         </div>
+                        {#if url.baseUrl}
+                            <a
+                                href={url.baseUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#1269b5] underline underline-offset-4"
+                            >
+                                Open on base URL
+                                <ExternalLink class="size-3.5" />
+                            </a>
+                        {/if}
 
                         {#if !url.addressed}
                             <div class="mt-3.5">
