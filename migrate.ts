@@ -72,17 +72,25 @@ function describe(err: unknown): string {
     return String(root);
 }
 
+// An AggregateError only bundles per-address connect attempts, before any
+// Postgres traffic, so it can't hide a SQL or auth failure: retry if any
+// address failed transiently. E.g. where IPv6 is disabled, `::1` fails with
+// EAFNOSUPPORT while 127.0.0.1 is ECONNREFUSED because Postgres is starting.
 function isTransient(err: unknown): boolean {
     const root = rootCause(err);
     const subs = subErrors(root);
-    if (subs) return subs.every(isTransient);
+    if (subs) return subs.some(isTransient);
     const code = (root as { code?: unknown } | null)?.code;
     return typeof code === "string" && TRANSIENT_CODES.has(code);
 }
 
 // The failing statement, from drizzle's DrizzleQueryError wrapper, for real
-// (non-transient) migration failures.
+// migration failures. Skipped for connection, auth and missing-database
+// errors (SQLSTATE classes 08 and 28, and 3D000): those surface on drizzle's
+// first bootstrap query, so its text says nothing about the cause.
 function failedQuery(err: unknown): string | undefined {
+    const code = (rootCause(err) as { code?: unknown } | null)?.code;
+    if (typeof code === "string" && (/^(08|28)/.test(code) || code === "3D000")) return undefined;
     const query = (err as { query?: unknown } | null)?.query;
     return typeof query === "string" && query ? query : undefined;
 }
@@ -96,10 +104,18 @@ if (!url) {
 const deadline = Date.now() + MAX_WAIT_MS;
 
 for (let attempt = 1; ; attempt++) {
+    // backoff: postgres.js retries CONNECTION_CLOSED and 53300 itself, with a
+    // backoff of up to 20s that only checks connect_timeout after it wakes; a
+    // fixed 1s keeps each attempt (and the last) within the window, logged here.
     // onnotice: silence "schema drizzle already exists, skipping" NOTICE dumps.
     // Keep the last attempt from running past the overall deadline.
     const connectTimeout = Math.max(1, Math.min(10, Math.ceil((deadline - Date.now()) / 1000)));
-    const client = postgres(url, { max: 1, connect_timeout: connectTimeout, onnotice: () => {} });
+    const client = postgres(url, {
+        max: 1,
+        connect_timeout: connectTimeout,
+        backoff: 1,
+        onnotice: () => {},
+    });
     try {
         await migrate(drizzle(client), { migrationsFolder: "./drizzle" });
         console.log("[migrate] migrations applied");
@@ -114,6 +130,12 @@ for (let attempt = 1; ; attempt++) {
             );
             await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
             continue;
+        }
+        if (isTransient(err)) {
+            console.error(
+                `[migrate] failed: database still not reachable after ${attempt} attempts: ${describe(err)}`,
+            );
+            process.exit(1);
         }
         console.error(`[migrate] failed: ${describe(err)}`);
         const query = failedQuery(err);
