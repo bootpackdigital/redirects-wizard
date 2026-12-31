@@ -170,6 +170,15 @@
         }
     }
 
+    function showBaseUrlLink(url: { url: string; baseUrl: string }) {
+        if (!url.baseUrl) return false;
+        try {
+            return new URL(url.url).origin !== new URL(url.baseUrl).origin;
+        } catch {
+            return false;
+        }
+    }
+
     async function copySelectedRedirects() {
         if (!selectedFormat) return;
 
@@ -589,6 +598,19 @@
                                         >
                                             {getDisplayUrl(url.url)}
                                         </a>
+                                        {#if showBaseUrlLink(url)}
+                                            <a
+                                                href={url.baseUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#1269b5] underline underline-offset-4 hover:text-[#0b0c0e]"
+                                                aria-label={`Open ${getDisplayUrl(url.url)} on base URL (opens in a new tab)`}
+                                                title={url.baseUrl}
+                                            >
+                                                Open on base URL
+                                                <ExternalLink class="size-3.5" />
+                                            </a>
+                                        {/if}
                                     </td>
                                     <td class="px-4 py-3.5 align-top">
                                         {#if !url.addressed}
@@ -753,6 +775,19 @@
                                 {url.addressed ? "Addressed" : "Open"}
                             </span>
                         </div>
+                        {#if showBaseUrlLink(url)}
+                            <a
+                                href={url.baseUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#1269b5] underline underline-offset-4 hover:text-[#0b0c0e]"
+                                aria-label={`Open ${getDisplayUrl(url.url)} on base URL (opens in a new tab)`}
+                                title={url.baseUrl}
+                            >
+                                Open on base URL
+                                <ExternalLink class="size-3.5" />
+                            </a>
+                        {/if}
 
                         {#if !url.addressed}
                             <div class="mt-3.5">
