@@ -28,9 +28,8 @@ FROM ${BUN_IMAGE} AS build
 WORKDIR /app
 
 # Install dependencies first so this layer caches unless the lockfile moves.
-# devDependencies are needed both for the build (vite, svelte, tailwind) and at
-# runtime (drizzle-kit runs the migrations on start), so this is deliberately
-# not a --production install.
+# devDependencies are needed for the build (vite, svelte, tailwind), so this is
+# deliberately not a --production install.
 #
 # --ignore-scripts: nothing here needs a postinstall, and it also skips the root
 # `prepare` (`lefthook install`, which has no git repo to install into here).
@@ -63,9 +62,8 @@ RUN DATABASE_URL=postgres://build:build@127.0.0.1:5432/build \
 # binaries resolved during install are still the right ones.
 #
 # The whole /app tree is carried over rather than just build/: SvelteKit
-# externalizes dependencies from the server bundle, and `drizzle-kit migrate`
-# needs drizzle/, drizzle.config.ts and the schema — with drizzle-kit itself
-# being a devDependency.
+# externalizes dependencies from the server bundle, and migrate.ts (run on
+# start) needs drizzle/ plus drizzle-orm and postgres from node_modules.
 # =====================================================================
 FROM ${BUN_IMAGE} AS runtime
 WORKDIR /app
@@ -131,8 +129,9 @@ EXPOSE 3000
 # without a rebuild. SvelteKit's CSRF check uses that same origin, so form
 # posts validate against the host the browser actually called.
 #
-# Run pending migrations before the server accepts traffic. Drizzle records
-# applied migrations in the database, so later starts only apply new files.
-# If a migration fails, the command stops and the server does not start with a
-# schema that is older than the application code.
+# Run pending migrations (migrate.ts) before the server accepts traffic.
+# Drizzle records applied migrations in the database, so later starts only
+# apply new files. If Postgres is unreachable, migrate.ts retries for up to 90s
+# and logs why; if a migration fails, the command stops and the server does not
+# start with a schema that is older than the application code.
 CMD ["bun", "run", "start"]
