@@ -44,6 +44,7 @@
     let selectedFormatId = $state("apache");
     let copyMessage = $state("");
     let redirectCount = $state(0);
+    let importingSitemap = $state(false);
 
     $effect(() => {
         urlRows = data.urls;
@@ -868,6 +869,49 @@
                     class="brick-btn brick-btn-blue px-5 py-2.5 text-sm"
                 >
                     Add URLs
+                </button>
+            </form>
+
+            <form
+                method="POST"
+                action="?/importSitemap"
+                class="mt-6 space-y-3 border-t-2 border-dashed border-[#0b0c0e]/20 pt-5"
+                use:enhance={() => {
+                    importingSitemap = true;
+                    return async ({ update }) => {
+                        await update({ reset: false });
+                        importingSitemap = false;
+                    };
+                }}
+            >
+                <div>
+                    <label
+                        for="sitemapUrl"
+                        class="mb-1.5 block text-sm font-bold text-[#243138]"
+                        >Or import every page from a sitemap</label
+                    >
+                    <input
+                        id="sitemapUrl"
+                        name="sitemapUrl"
+                        type="url"
+                        inputmode="url"
+                        value={form && "sitemapUrl" in form ? form.sitemapUrl : ""}
+                        placeholder="https://example.com/sitemap.xml"
+                        class="brick-input font-mono-code text-xs"
+                        required
+                    />
+                    <p class="mt-1.5 text-xs font-medium text-[#243138]">
+                        Sitemap indexes and .xml.gz files work too. Up to 500
+                        pages are imported at a time.
+                    </p>
+                </div>
+                <button
+                    type="submit"
+                    class="brick-btn brick-btn-blue px-5 py-2.5 text-sm"
+                    disabled={importingSitemap}
+                    aria-busy={importingSitemap}
+                >
+                    {importingSitemap ? "Importing…" : "Import sitemap"}
                 </button>
             </form>
         </section>
